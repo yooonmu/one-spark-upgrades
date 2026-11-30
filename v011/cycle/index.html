@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>불씨 하나 · 하루 한 바퀴</title>
+<style>
+:root{--bg:#15130f;--panel:#1e1b16;--line:#35302a;--text:#ece6da;--dim:#a79f90;--acc:#e2672a;--ok:#8fbf6a;--no:#d9784a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:900px;margin:0 auto;padding:36px 20px 80px}
+h1{font-size:26px;margin:0 0 8px}
+h2{font-size:21px;margin:52px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 6px}
+p{margin:8px 0}
+a{color:var(--acc)}
+.lead{color:var(--dim)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-top:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;white-space:nowrap}
+td.n{white-space:nowrap}
+.ok{color:var(--ok)} .no{color:var(--no)}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+.box{background:var(--panel);padding:16px 20px;margin:14px 0}
+.draft{color:var(--dim);font-size:14px}
+svg{display:block;width:100%;height:auto;margin:14px 0 6px;background:#0f0e0b}
+.cap{color:var(--dim);font-size:14px;margin:0 0 10px}
+.step{display:flex;align-items:baseline;gap:12px}
+.step .t{color:var(--acc);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.radio{border-left:3px solid var(--acc);padding:6px 14px;margin:10px 0;color:var(--dim)}
+.choice{color:var(--ok)}
+svg text{font-family:"Pretendard","Malgun Gothic",sans-serif}
+</style>
+</head>
+<body>
+<main>
+<h1>불씨 하나 · 하루 한 바퀴</h1>
+<p class="lead">어느 하루(예: 4일째)를 아침부터 다음 아침까지 따라가며, 각 순간에 화면에 무엇이 보이고 플레이어가 무엇을 정하는지 그림으로 적었습니다. 그림은 구도와 내용을 보여 주는 약도이고, 실제 화면은 지금 게임의 그래픽입니다.</p>
+
+<div class="box">
+<b>전제(지금까지 정한 것).</b> 섬은 옛 광산이고 나무의 재에 금속이 들어 있다. 목소리는 밤에만 수거기를 보낸다. 강화·무기·작업대는 낮에도 다 된다. 밤은 힘을 사는 곳이 아니라 <b>오늘 모은 재를 손질해 값을 올리고, 내일을 정하는 곳</b>이다. 통 용량 제한은 없다.
+</div>
+
+<h2>한눈에 보는 한 바퀴</h2>
+<svg viewBox="0 0 900 430" role="img" aria-label="하루 순환도">
+<defs>
+<marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#a79f90"/></marker>
+</defs>
+<circle cx="450" cy="215" r="150" fill="none" stroke="#35302a" stroke-width="2"/>
+<path d="M450,65 A150,150 0 0 1 596,250" fill="none" stroke="#c9a24a" stroke-width="10"/>
+<path d="M596,250 A150,150 0 0 1 520,348" fill="none" stroke="#b5562c" stroke-width="10"/>
+<path d="M520,348 A150,150 0 0 1 320,290" fill="none" stroke="#3a4660" stroke-width="10"/>
+<path d="M320,290 A150,150 0 0 1 300,215" fill="none" stroke="#232a3a" stroke-width="10"/>
+<path d="M300,215 A150,150 0 0 1 450,65" fill="none" stroke="#8a7a66" stroke-width="10"/>
+<g fill="#ece6da" font-size="16" font-weight="700">
+<text x="640" y="120">낮 · 현장 (8분)</text>
+<text x="640" y="320">해 질 녘 (1분 30초)</text>
+<text x="330" y="408">밤 · 집하장 (2~3분)</text>
+<text x="96" y="260">잠 (10초)</text>
+<text x="150" y="110">아침 (1분)</text>
+</g>
+<g fill="#a79f90" font-size="14">
+<text x="640" y="144">태우고 줍고 붓는다. 강화도 한다.</text>
+<text x="640" y="344">밤불을 놓고 돌아온다.</text>
+<text x="330" y="386">손질, 정산, 내일 정하기.</text>
+<text x="96" y="284">밤새 불이 번진다.</text>
+<text x="150" y="134">결과를 보고 나선다.</text>
+</g>
+<g fill="#ece6da" font-size="15" text-anchor="middle">
+<text x="450" y="195">낮에 모은 재</text>
+<text x="450" y="222" fill="#e2672a">→ 밤의 재료</text>
+<text x="450" y="249">밤에 받은 주문</text>
+<text x="450" y="276" fill="#e2672a">→ 내일의 목표</text>
+</g>
+</svg>
+<p class="cap">하루 약 12~13분. 화살표 두 개가 핵심입니다. 낮의 결과가 밤의 일거리가 되고, 밤의 선택이 다음 낮의 방향이 됩니다.</p>
+
+<h2>1. 아침 — 천막을 나선다</h2>
+<div class="step"><span class="t">06:00 · 1분</span><span>밤사이 달라진 섬을 보고, 오늘 할 일을 확인한다.</span></div>
+<svg viewBox="0 0 900 380" role="img" aria-label="아침 집하장">
+<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4458"/><stop offset="0.6" stop-color="#b98a62"/><stop offset="1" stop-color="#d9b07a"/></linearGradient></defs>
+<rect width="900" height="250" fill="url(#dawn)"/>
+<circle cx="700" cy="232" r="26" fill="#f1d9a0"/>
+<rect y="250" width="900" height="130" fill="#2b2620"/>
+<g fill="#1c1a16"><path d="M0,250 l18,-60 l18,60z M40,250 l16,-70 l16,70z M82,250 l20,-56 l20,56z"/><path d="M780,250 l18,-64 l18,64z M826,250 l16,-52 l16,52z M860,250 l18,-66 l18,66z"/></g>
+<g stroke="#57504a" stroke-width="3"><path d="M190,250 l4,-34 M240,250 l-3,-28 M300,250 l2,-40 M560,250 l3,-30 M620,250 l-2,-36"/></g>
+<g fill="#8a8377" opacity="0.5"><ellipse cx="250" cy="180" rx="60" ry="14"/><ellipse cx="590" cy="170" rx="70" ry="12"/></g>
+<path d="M360,300 l60,-70 l60,70z" fill="#5b5a48"/><path d="M420,230 l0,70" stroke="#33322a" stroke-width="2"/>
+<rect x="520" y="262" width="90" height="46" fill="#3f5a48"/><rect x="516" y="256" width="98" height="8" fill="#4f6f5a"/>
+<rect x="650" y="296" width="96" height="10" fill="#6b6257"/><text x="698" y="290" text-anchor="middle" font-size="18" fill="#cfc6b6">H</text>
+<rect x="676" y="276" width="26" height="20" fill="#7a5b3a"/><rect x="706" y="280" width="22" height="16" fill="#7a5b3a"/>
+<rect x="250" y="286" width="60" height="6" fill="#6b6257"/><rect x="258" y="292" width="4" height="18" fill="#6b6257"/><rect x="298" y="292" width="4" height="18" fill="#6b6257"/>
+<circle cx="438" cy="300" r="7" fill="#d8c9ad"/><rect x="432" y="307" width="12" height="24" fill="#a88b5a"/>
+<rect x="20" y="20" width="330" height="92" fill="#1e1b16" opacity="0.92"/>
+<text x="36" y="48" font-size="17" fill="#e2672a" font-weight="700">4일째 아침</text>
+<text x="36" y="74" font-size="15" fill="#ece6da">밤사이 탄 나무 2,140그루</text>
+<text x="36" y="98" font-size="15" fill="#ece6da">드론이 밤새 모은 재 +3,800</text>
+<g font-size="14" fill="#cfc6b6"><text x="548" y="250">수거함</text><text x="672" y="330">착륙장 · 도착한 상자</text><text x="246" y="330">작업대</text><text x="386" y="350">천막</text></g>
+</svg>
+<p class="cap">천막을 나서면 어제 저녁까지 숲이던 자리가 그루터기와 연기로 바뀌어 있다. 왼쪽 위에 밤사이 결과가 뜬다. 착륙장에는 어젯밤 주문한 무기 상자와 오늘의 꾸러미가 놓여 있다.</p>
+<div class="tw"><table>
+<tr><th>보이는 것</th><th>플레이어가 하는 일</th></tr>
+<tr><td>밤사이 탄 자리, 밤새 쌓인 재</td><td>둘러본다. 가까운 재는 바로 줍는다.</td></tr>
+<tr><td>착륙장의 상자</td><td>무기 상자를 연다. 꾸러미(오늘 하루치 지원)를 챙긴다.</td></tr>
+<tr><td>무전 한 줄</td><td>어젯밤 고른 주문을 다시 듣는다.</td></tr>
+</table></div>
+<div class="radio">"소나무 재 2,000. 오늘 밤까지. 북쪽이 좋아. 헬기는 오후 세 시쯤 돈다."</div>
+
+<h2>2. 낮 — 태우고, 줍고, 붓는다</h2>
+<div class="step"><span class="t">07:00~17:00 · 8분</span><span>지금의 플레이 그대로. 달라지는 것은 화면 구석의 "오늘 주문" 한 줄뿐이다.</span></div>
+<svg viewBox="0 0 900 380" role="img" aria-label="낮 현장">
+<rect width="900" height="240" fill="#7fa7c4"/>
+<rect y="240" width="900" height="140" fill="#3b3a2a"/>
+<g fill="#2f5a35"><path d="M40,240 l26,-110 l26,110z M110,240 l22,-90 l22,90z M170,240 l28,-120 l28,120z M250,240 l22,-96 l22,96z"/><path d="M640,240 l26,-104 l26,104z M710,240 l22,-88 l22,88z M770,240 l28,-116 l28,116z M840,240 l22,-92 l22,92z"/></g>
+<g fill="#e2672a"><path d="M330,240 q10,-70 26,-40 q8,-60 24,-10 q14,-50 20,50z"/><path d="M420,240 q12,-90 30,-50 q10,-70 26,-6 q16,-56 22,56z"/><path d="M520,240 q10,-60 24,-34 q8,-52 22,-8 q12,-40 18,42z"/></g>
+<g fill="#f2c14e"><path d="M346,240 q8,-36 18,-16 q8,-24 14,16z"/><path d="M440,240 q10,-50 22,-22 q8,-30 16,22z"/><path d="M534,240 q8,-30 16,-12 q6,-20 12,12z"/></g>
+<g fill="#6d6a66" opacity="0.6"><ellipse cx="400" cy="90" rx="90" ry="30"/><ellipse cx="480" cy="50" rx="110" ry="26"/></g>
+<g fill="#d9cbb0"><path d="M300,300 l14,-14 l14,14z M360,318 l12,-12 l12,12z M470,304 l14,-14 l14,14z M560,322 l12,-12 l12,12z M610,300 l14,-14 l14,14z"/></g>
+<rect x="20" y="20" width="200" height="46" fill="#1e1b16" opacity="0.92"/><text x="34" y="50" font-size="18" fill="#ece6da" font-weight="700">재 12,480</text>
+<rect x="600" y="20" width="280" height="86" fill="#1e1b16" opacity="0.92"/>
+<text x="616" y="46" font-size="14" fill="#a79f90">오늘 주문</text>
+<text x="616" y="70" font-size="16" fill="#ece6da">소나무 재 1,240 / 2,000</text>
+<rect x="616" y="80" width="248" height="8" fill="#35302a"/><rect x="616" y="80" width="154" height="8" fill="#e2672a"/>
+<rect x="20" y="300" width="270" height="60" fill="#1e1b16" opacity="0.92"/>
+<text x="34" y="326" font-size="15" fill="#ece6da">화염방사기 Lv 2</text><text x="34" y="348" font-size="13" fill="#a79f90">레벨업까지 340그루</text>
+<rect x="640" y="316" width="240" height="44" fill="#1e1b16" opacity="0.92"/><text x="654" y="344" font-size="15" fill="#ece6da">TAB 강화 판 · 3개 가능</text>
+<circle cx="760" cy="150" r="5" fill="#cfc6b6"/><path d="M748,150 h24 M760,144 v-6" stroke="#cfc6b6" stroke-width="2"/><text x="772" y="140" font-size="13" fill="#ece6da">작은 드론</text>
+</svg>
+<p class="cap">오른쪽 위에 "오늘 주문"이 진행 막대로 보인다. 강화 판은 지금처럼 낮에도 열리고, 산 강화는 바로 적용된다. 무기를 사면 작은 드론이 상자를 가져온다.</p>
+<div class="tw"><table>
+<tr><th>낮에 되는 것</th><th>낮에 안 되는 것</th></tr>
+<tr><td>강화 판의 모든 강화, 무기 구매, 작업대, 소모품 보충, 무기 숙련</td><td>재 손질, 주문 받기, 꾸러미 고르기, 뉴스와 단서</td></tr>
+</table></div>
+<p><b>지겨움을 막는 것:</b> 30초마다 사는 자잘한 강화, 무기 레벨, 주문 막대가 차오르는 것, 그리고 순찰 헬기입니다. 오후 한 번 헬기가 지나가는 동안에는 큰불을 새로 놓지 않는 편이 좋습니다(들키면 그날 밤 수거기가 늦게 와서 손질 시간이 줄어듭니다). 벌이 아니라 낮의 리듬을 한 번 바꾸는 장치입니다.</p>
+
+<h2>3. 해 질 녘 — 밤불을 놓고 돌아온다</h2>
+<div class="step"><span class="t">17:00~19:00 · 1분 30초</span><span>하루 중 가장 중요한 선택: 자기 전에 어디에 불을 놓을 것인가.</span></div>
+<svg viewBox="0 0 900 380" role="img" aria-label="해 질 녘">
+<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2a3f"/><stop offset="0.55" stop-color="#a8482a"/><stop offset="1" stop-color="#e08a3c"/></linearGradient></defs>
+<rect width="900" height="250" fill="url(#dusk)"/>
+<circle cx="180" cy="236" r="30" fill="#f4b65a"/>
+<rect y="250" width="900" height="130" fill="#1f1b17"/>
+<g fill="#141210"><path d="M560,250 l24,-100 l24,100z M620,250 l20,-84 l20,84z M676,250 l26,-110 l26,110z M740,250 l20,-88 l20,88z M800,250 l24,-104 l24,104z M850,250 l20,-80 l20,80z"/></g>
+<g fill="#e2672a"><path d="M690,250 q8,-50 20,-28 q8,-40 18,28z"/><path d="M750,250 q8,-40 18,-20 q6,-30 14,20z"/></g>
+<path d="M300,292 l34,-40 l34,40z" fill="#3a3930"/><circle cx="380" cy="270" r="5" fill="#f6d27a"/><circle cx="380" cy="270" r="16" fill="#f6d27a" opacity="0.18"/>
+<path d="M470,330 q60,-30 110,-10 q50,20 90,-30" stroke="#a79f90" stroke-width="2" stroke-dasharray="6 6" fill="none" marker-start="url(#ar)"/>
+<circle cx="672" cy="290" r="6" fill="#d8c9ad"/><rect x="667" y="296" width="10" height="20" fill="#a88b5a"/>
+<rect x="300" y="20" width="300" height="50" fill="#1e1b16" opacity="0.92"/><text x="316" y="52" font-size="16" fill="#ece6da">수거기 도착까지 1:10</text>
+<g font-size="14" fill="#ece6da"><text x="700" y="140">밤불</text><text x="300" y="320">집하장의 랜턴</text></g>
+</svg>
+<p class="cap">하늘이 붉어지면 집하장에 랜턴이 켜져 멀리서도 길이 보인다. 돌아가기 전에 큰 숲 한쪽에 불을 놓아 둔다. 이 불은 자는 동안 계속 번진다.</p>
+<div class="tw"><table>
+<tr><th>정할 것</th><th>무엇이 달라지나</th></tr>
+<tr><td class="choice">어디에 밤불을 놓나</td><td>바람이 불어 가는 쪽에 넓은 숲이 있으면 밤새 수천 그루가 탄다. 내일 주문에 맞는 숲이면 더 좋다.</td></tr>
+<tr><td class="choice">돌아갈까, 더 태울까</td><td>수거기가 올 때 집하장에 있어야 손질과 주문을 한다. 늦으면 그날 밤은 정산만 받는다.</td></tr>
+</table></div>
+
+<h2>4. 밤 ① — 수거기가 내려온다</h2>
+<div class="step"><span class="t">19:00 · 20초</span><span>조종사와 몇 마디. 이야기가 나아가는 자리.</span></div>
+<svg viewBox="0 0 900 360" role="img" aria-label="수거기 도착">
+<rect width="900" height="240" fill="#12141d"/>
+<g fill="#cfd6e6" opacity="0.7"><circle cx="90" cy="40" r="1.5"/><circle cx="210" cy="80" r="1.5"/><circle cx="340" cy="30" r="1.5"/><circle cx="780" cy="60" r="1.5"/><circle cx="840" cy="110" r="1.5"/></g>
+<rect y="240" width="900" height="120" fill="#17140f"/>
+<path d="M0,240 q200,-30 400,-6 q260,26 500,-10 l0,16 l-900,0z" fill="#3a1a10" opacity="0.8"/>
+<g transform="translate(470,110)"><ellipse cx="0" cy="0" rx="120" ry="6" fill="#2a2f3d"/><rect x="-4" y="0" width="8" height="18" fill="#3a4050"/><path d="M-70,18 h120 q30,0 30,26 q0,22 -30,22 h-110 q-30,0 -30,-22z" fill="#3a4050"/><rect x="60" y="34" width="90" height="8" fill="#3a4050"/><rect x="-50" y="30" width="46" height="20" fill="#8fa0b8"/><path d="M-60,66 v14 M40,66 v14 M-74,80 h130" stroke="#3a4050" stroke-width="4"/><path d="M-10,66 v44" stroke="#8a8377" stroke-width="2"/><rect x="-34" y="110" width="48" height="26" fill="#3f5a48"/></g>
+<path d="M380,240 l200,0 l-100,-110z" fill="#f6e7b0" opacity="0.07"/>
+<rect x="150" y="262" width="80" height="40" fill="#3f5a48"/>
+<circle cx="300" cy="266" r="6" fill="#d8c9ad"/><rect x="295" y="272" width="10" height="22" fill="#a88b5a"/>
+<circle cx="640" cy="266" r="6" fill="#d8c9ad"/><rect x="635" y="272" width="10" height="22" fill="#6b7c8f"/>
+<rect x="560" y="296" width="320" height="50" fill="#1e1b16" opacity="0.94"/>
+<text x="574" y="318" font-size="13" fill="#e2672a">조종사</text>
+<text x="574" y="338" font-size="14" fill="#ece6da">"오늘 건 색이 좋네. 윗선이 좋아하겠어."</text>
+</svg>
+<p class="cap">헬기가 내려와 꽉 찬 통을 들어 올리고 빈 통을 내려놓는다. 조종사는 말이 많다. 날마다 한두 마디씩 흘리는 말이 목소리의 정체로 이어지는 단서가 된다.</p>
+
+<h2>5. 밤 ② — 재 손질</h2>
+<div class="step"><span class="t">19:00~19:30 · 1~2분</span><span>밤의 중심. 오늘 모은 재를 손질해 값을 올린다.</span></div>
+<svg viewBox="0 0 900 400" role="img" aria-label="재 손질 화면">
+<rect width="900" height="400" fill="#17140f"/>
+<text x="24" y="38" font-size="18" fill="#ece6da" font-weight="700">오늘의 재</text>
+<g font-size="14">
+<rect x="24" y="54" width="250" height="64" fill="#1e1b16"/><text x="38" y="80" fill="#ece6da">참나무 재 3,100</text><text x="38" y="102" fill="#a79f90">품위 낮음</text>
+<rect x="24" y="126" width="250" height="64" fill="#1e1b16" stroke="#e2672a" stroke-width="2"/><text x="38" y="152" fill="#ece6da">소나무 재 2,400</text><text x="38" y="174" fill="#e2672a">품위 보통 · 주문 대상</text>
+<rect x="24" y="198" width="250" height="64" fill="#1e1b16"/><text x="38" y="224" fill="#ece6da">습지 재 600</text><text x="38" y="246" fill="#a79f90">품위 높음</text>
+</g>
+<path d="M290,158 h60" stroke="#a79f90" stroke-width="2" marker-end="url(#ar)"/>
+<g font-size="14">
+<rect x="370" y="54" width="150" height="208" fill="#1e1b16"/><text x="445" y="80" fill="#ece6da" text-anchor="middle">① 체</text>
+<path d="M395,110 h100 l-14,60 h-72z" fill="none" stroke="#a79f90" stroke-width="2"/><path d="M400,130 h90 M405,150 h80" stroke="#a79f90" stroke-dasharray="3 5"/>
+<text x="445" y="210" fill="#a79f90" text-anchor="middle">숯과 돌을</text><text x="445" y="230" fill="#a79f90" text-anchor="middle">걸러 낸다</text>
+<rect x="540" y="54" width="150" height="208" fill="#1e1b16"/><text x="615" y="80" fill="#ece6da" text-anchor="middle">② 자석 선별기</text>
+<rect x="565" y="110" width="100" height="14" fill="#8a3b2a"/><g fill="#d9cbb0"><circle cx="585" cy="140" r="4"/><circle cx="610" cy="136" r="4"/><circle cx="640" cy="142" r="4"/><circle cx="600" cy="170" r="4" fill="#57504a"/><circle cx="630" cy="176" r="4" fill="#57504a"/></g>
+<text x="615" y="210" fill="#a79f90" text-anchor="middle">금속 든 재만</text><text x="615" y="230" fill="#a79f90" text-anchor="middle">붙여 올린다</text>
+<rect x="710" y="54" width="166" height="208" fill="#1e1b16"/><text x="793" y="80" fill="#ece6da" text-anchor="middle">③ 가마</text>
+<rect x="748" y="106" width="90" height="70" fill="#3a3530"/><rect x="768" y="126" width="50" height="36" fill="#e2672a"/><rect x="778" y="136" width="30" height="20" fill="#f2c14e"/>
+<text x="793" y="210" fill="#a79f90" text-anchor="middle">불 조절로</text><text x="793" y="230" fill="#a79f90" text-anchor="middle">덩이로 굽는다</text>
+</g>
+<rect x="24" y="286" width="852" height="92" fill="#1e1b16"/>
+<text x="40" y="314" font-size="15" fill="#a79f90">소나무 재 2,400</text>
+<text x="40" y="344" font-size="17" fill="#ece6da">그냥 넘기면 2,400</text>
+<text x="300" y="344" font-size="17" fill="#ece6da">→ 체 2,760</text>
+<text x="470" y="344" font-size="17" fill="#ece6da">→ 선별 3,360</text>
+<text x="650" y="344" font-size="17" fill="#e2672a" font-weight="700">→ 굽기 4,080</text>
+<text x="40" y="366" font-size="13" fill="#a79f90">설비는 한 밤에 정해진 횟수만 돌릴 수 있다. 어느 재에 쓸지 고른다.</text>
+</svg>
+<p class="cap">왼쪽은 오늘 모은 재를 숲 종류별로 나눈 것. 가운데와 오른쪽은 옛 광산의 설비 세 가지. 아래는 손질 단계마다 값이 어떻게 오르는지.</p>
+<div class="tw"><table>
+<tr><th>정할 것</th><th>무엇이 달라지나</th></tr>
+<tr><td class="choice">어느 재를 손질하나</td><td>설비는 하룻밤에 몇 번만 돌릴 수 있다. 품위 높은 재일수록 손질 효과가 크다. 주문 대상인 재를 손질하면 주문 보수가 오른다.</td></tr>
+<tr><td class="choice">어디까지 손질하나</td><td>체 → 선별 → 굽기로 갈수록 값이 오르지만 횟수를 더 쓴다.</td></tr>
+<tr><td class="choice">건너뛸까</td><td>"그냥 넘기기"를 누르면 기본값만 받고 바로 다음으로 간다. 하기 싫은 날의 길.</td></tr>
+</table></div>
+<p><b>손을 얼마나 쓰게 할 것인가는 아직 열려 있습니다.</b> 가장 가벼운 형태는 "고르고 지켜보기"(재를 설비에 올리면 몇 초 돌고 결과가 나옴), 무거운 형태는 "직접 돌리기"(체를 흔들고, 자석을 움직이고, 가마 불을 맞춤)입니다. 시험판은 가벼운 쪽으로 만들고, 재미가 모자라면 손놀이를 붙이는 순서를 제안합니다.</p>
+<p><b>설비도 자랍니다.</b> 처음에는 체 하나뿐이고, 며칠 뒤 자석 선별기를 고쳐 쓰고, 후반에 가마를 살립니다. 설비를 고치는 데 재가 들고, 이것이 밤에만 하는 성장입니다. 낮의 강화와 겹치지 않습니다.</p>
+
+<h2>6. 밤 ③ — 정산과 내일</h2>
+<div class="step"><span class="t">19:30~20:00 · 40초</span><span>오늘의 결과 한 장, 내일의 선택 두 가지.</span></div>
+<svg viewBox="0 0 900 400" role="img" aria-label="정산표와 내일 선택">
+<rect width="900" height="400" fill="#17140f"/>
+<rect x="24" y="24" width="330" height="352" fill="#1e1b16"/>
+<text x="44" y="56" font-size="18" fill="#ece6da" font-weight="700">4일째 정산</text>
+<g font-size="15" fill="#ece6da">
+<text x="44" y="92">태운 나무</text><text x="334" y="92" text-anchor="end">6,820그루</text>
+<text x="44" y="122">통에 부은 재</text><text x="334" y="122" text-anchor="end">6,100</text>
+<text x="44" y="152">손질로 오른 값</text><text x="334" y="152" text-anchor="end" fill="#8fbf6a">+1,680</text>
+<text x="44" y="182">드론이 모은 재</text><text x="334" y="182" text-anchor="end">3,800</text>
+<text x="44" y="212">주문 보수 (소나무 2,000)</text><text x="334" y="212" text-anchor="end" fill="#8fbf6a">+4,000</text>
+</g>
+<path d="M44,232 h290" stroke="#35302a"/>
+<text x="44" y="264" font-size="17" fill="#ece6da" font-weight="700">오늘 번 재</text><text x="334" y="264" font-size="20" fill="#e2672a" font-weight="700" text-anchor="end">15,580</text>
+<text x="44" y="304" font-size="13" fill="#a79f90">감정: 소나무 재의 품위가 좋았다.</text>
+<text x="44" y="326" font-size="13" fill="#a79f90">어제보다 +3,200</text>
+<text x="384" y="50" font-size="16" fill="#ece6da" font-weight="700">내일 주문 — 하나 고르기</text>
+<g font-size="14">
+<rect x="384" y="62" width="158" height="120" fill="#1e1b16"/><text x="398" y="88" fill="#ece6da">습지 재 1,000</text><text x="398" y="112" fill="#a79f90">멀고 불이 잘 안</text><text x="398" y="132" fill="#a79f90">번진다</text><text x="398" y="164" fill="#e2672a">보수 세 배</text>
+<rect x="552" y="62" width="158" height="120" fill="#1e1b16" stroke="#e2672a" stroke-width="2"/><text x="566" y="88" fill="#ece6da">통 세 번 채우기</text><text x="566" y="112" fill="#a79f90">어느 숲이든</text><text x="566" y="164" fill="#e2672a">보수 +3,000</text>
+<rect x="720" y="62" width="158" height="120" fill="#1e1b16"/><text x="734" y="88" fill="#ece6da">비 오기 전에</text><text x="734" y="112" fill="#a79f90">정오까지</text><text x="734" y="132" fill="#a79f90">4,000그루</text><text x="734" y="164" fill="#e2672a">보수 두 배</text>
+</g>
+<text x="384" y="226" font-size="16" fill="#ece6da" font-weight="700">내일 꾸러미 — 하나 고르기</text>
+<g font-size="14">
+<rect x="384" y="238" width="158" height="120" fill="#1e1b16"/><text x="398" y="264" fill="#ece6da">기름 한 팔레트</text><text x="398" y="288" fill="#a79f90">내일 하루 기름</text><text x="398" y="308" fill="#a79f90">걱정 없음</text>
+<rect x="552" y="238" width="158" height="120" fill="#1e1b16"/><text x="566" y="264" fill="#ece6da">바람 예보</text><text x="566" y="288" fill="#a79f90">내일 바람 방향과</text><text x="566" y="308" fill="#a79f90">바뀌는 시각</text>
+<rect x="720" y="238" width="158" height="120" fill="#1e1b16" stroke="#e2672a" stroke-width="2"/><text x="734" y="264" fill="#ece6da">빌린 트럭</text><text x="734" y="288" fill="#a79f90">내일 하루 짐칸</text><text x="734" y="308" fill="#a79f90">넓은 탈것</text>
+</g>
+</svg>
+<p class="cap">왼쪽은 오늘의 정산표. 오른쪽 위는 내일의 주문 셋 중 하나, 오른쪽 아래는 내일 하루만 쓰는 꾸러미 셋 중 하나. 주문을 먼저 보고 거기에 맞는 꾸러미를 고르게 된다.</p>
+<p>꾸러미는 영구적인 힘이 아니라 <b>하루치 계획</b>입니다. "통 세 번 채우기"를 골랐으면 "빌린 트럭"이 맞고, "습지 재"를 골랐으면 "기름 한 팔레트"가 맞습니다. 매일이 조금씩 달라지는 이유가 여기서 나옵니다.</p>
+
+<h2>7. 밤 ④ — 라디오, 그리고 잠</h2>
+<div class="step"><span class="t">20:00 · 30초</span><span>뉴스 한 꼭지를 듣고(넘겨도 된다) 천막에 들어간다.</span></div>
+<svg viewBox="0 0 900 380" role="img" aria-label="밤사이 번지는 불">
+<rect width="900" height="380" fill="#0d0e13"/>
+<circle cx="450" cy="190" r="170" fill="#1b2a1e"/>
+<circle cx="450" cy="190" r="112" fill="#22351f"/>
+<circle cx="450" cy="190" r="52" fill="#2a2620"/>
+<path d="M500,110 q70,-10 100,50 q20,60 -30,110 q-40,-30 -60,-80 q-20,-40 -10,-80z" fill="#2a2620"/>
+<path d="M560,100 q60,20 76,80 q6,50 -30,90" fill="none" stroke="#e2672a" stroke-width="5"/>
+<path d="M584,96 q64,30 76,96 q4,50 -34,96" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="4 6"/>
+<circle cx="450" cy="190" r="6" fill="#f6d27a"/><text x="450" y="216" font-size="13" fill="#cfc6b6" text-anchor="middle">집하장</text>
+<path d="M520,150 l40,-20" stroke="#a79f90" stroke-width="2" marker-end="url(#ar)"/><text x="486" y="170" font-size="13" fill="#a79f90">바람</text>
+<rect x="24" y="24" width="250" height="96" fill="#1e1b16" opacity="0.94"/>
+<text x="40" y="52" font-size="14" fill="#a79f90">밤 23:40 → 05:10</text>
+<text x="40" y="78" font-size="16" fill="#ece6da">타는 중 1,240그루</text>
+<text x="40" y="102" font-size="16" fill="#ece6da">밤사이 탄 나무 2,140그루</text>
+<rect x="590" y="300" width="290" height="60" fill="#1e1b16" opacity="0.94"/>
+<text x="604" y="324" font-size="13" fill="#e2672a">라디오 뉴스</text>
+<text x="604" y="346" font-size="13" fill="#ece6da">"자연 발화로 보기 어렵다는 판단입니다."</text>
+</svg>
+<p class="cap">천막에 들어가면 섬을 위에서 본 지도가 뜨고, 저녁에 놓은 불이 바람을 따라 번지는 모습이 10초쯤 빠르게 지나간다. 주황 선이 지금 불길, 점선이 밤새 번질 자리다. 화면이 밝아지면 다음 날 아침이다.</p>
+
+<h2>8. 다시 아침 — 한 바퀴가 닫힌다</h2>
+<div class="tw"><table>
+<tr><th>어젯밤에 한 선택</th><th>오늘 아침에 돌아오는 것</th></tr>
+<tr><td>밤불을 놓은 자리</td><td>달라진 지평선, 주워야 할 재밭</td></tr>
+<tr><td>재 손질</td><td>늘어난 지갑</td></tr>
+<tr><td>고른 주문</td><td>오늘 갈 곳</td></tr>
+<tr><td>고른 꾸러미</td><td>착륙장에 놓인 오늘의 지원</td></tr>
+<tr><td>낮에 주문한 무기</td><td>착륙장의 상자</td></tr>
+</table></div>
+<p>하루가 끝날 때마다 다음 날 아침에 확인할 것이 다섯 가지 생깁니다. "한 판만 더"가 "하루만 더"로 바뀌는 구조입니다.</p>
+
+<h2>멀티에서는</h2>
+<div class="tw"><table>
+<tr><th>순간</th><th>여럿일 때</th></tr>
+<tr><td>낮</td><td>지금과 같다. 주문 막대는 함께 채운다.</td></tr>
+<tr><td>해 질 녘</td><td>밤불은 각자 다른 숲에 놓을 수 있다. 누가 어디에 놓았는지 지도에 보인다.</td></tr>
+<tr><td>재 손질</td><td>재는 공용이라 손질도 함께 한다. 설비 하나에 한 사람이 붙는다. 넷이면 설비 셋을 동시에 돌린다.</td></tr>
+<tr><td>주문과 꾸러미</td><td>주문은 모두가 하나를 고른다(가장 많이 고른 것). 꾸러미는 각자 하나.</td></tr>
+<tr><td>잠</td><td>모두 천막에 들어가면 넘어간다. 한 사람이 안 오면 60초 뒤 넘어간다.</td></tr>
+</table></div>
+
+<h2>설정 — 규칙마다 붙는 이유</h2>
+<p>판타지는 없습니다. 식물이 땅속 금속을 빨아올려 몸에 쌓고, 태운 재를 제련해 금속을 얻는 것은 실제로 있는 기술(식물 채광)입니다.</p>
+<div class="tw"><table>
+<tr><th>질문</th><th>답</th></tr>
+<tr><td>어디인가</td><td>사람이 살지 않는 옛 광산 섬. 지금은 자연 보호구역이라 채굴 허가가 나지 않는다.</td></tr>
+<tr><td>재는 왜 값이 있나</td><td>수십 년 동안 나무가 폐광의 금속을 빨아올렸다. 금속은 재에 남는다.</td></tr>
+<tr><td>왜 다 탈 때까지 두나</td><td>덜 탄 숯에는 값이 없다.</td></tr>
+<tr><td>왜 숲마다 값이 다른가</td><td>오래된 숲, 광맥에 가까운 숲일수록 재에 금속이 많다(품위).</td></tr>
+<tr><td>재로 왜 물건을 사나</td><td>돈이 오가지 않는다. 통에 저울이 있고, 부은 만큼 장부에 적히며, 목소리가 그만큼 장비를 보내 준다.</td></tr>
+<tr><td>나는 왜 태우나</td><td>섬을 나갈 방법이 목소리가 약속한 배뿐이다. 무엇을 캐는지는 모른다.</td></tr>
+<tr><td>돌아오는 곳</td><td>섬 한가운데 옛 광산 집하장 터. 수거함은 광석 통, 착륙장은 광산 헬기장, 작업대와 선별 설비는 남아 있던 것.</td></tr>
+<tr><td>왜 밤에만 큰 수거기가 오나</td><td>낮에는 산림청 순찰 헬기가 돈다. 작은 드론은 눈에 안 띄어 낮에도 온다.</td></tr>
+<tr><td>목소리는 누구인가</td><td>이 섬의 보호구역 관리 책임자. 광산 시절 여기서 일했다. 순찰 시각을 아는 이유다.</td></tr>
+</table></div>
+<h3>강화 이름 바꾸기 (숫자는 그대로)</h3>
+<div class="tw"><table>
+<tr><th>지금</th><th>바뀐 뒤</th><th>이유</th></tr>
+<tr><td>수북한 재</td><td>완전 연소</td><td>끝까지 태울수록 쓸 수 있는 재가 는다.</td></tr>
+<tr><td>구역별 재 값</td><td>품위</td><td>숲마다 금속 함량이 다르다.</td></tr>
+<tr><td>자석</td><td>자석</td><td>금속이 든 재라 실제로 붙는다.</td></tr>
+</table></div>
+
+<h2>날짜별 계획 — 12일</h2>
+<p>하루 12~13분, 12일이면 약 2시간 30분입니다. 숲을 다 태우지 못해도 12일째 밤에 끝 장면으로 들어가고, 일찍 다 태우면 그날 밤이 마지막 밤이 됩니다.</p>
+<svg viewBox="0 0 900 250" role="img" aria-label="12일 흐름">
+<rect width="900" height="250" fill="#0f0e0b"/>
+<g font-size="13" fill="#a79f90">
+<rect x="30" y="60" width="198" height="34" fill="#3a3530"/><rect x="234" y="60" width="268" height="34" fill="#5a4630"/><rect x="508" y="60" width="198" height="34" fill="#8a4a2a"/><rect x="712" y="60" width="158" height="34" fill="#b5562c"/>
+</g>
+<g font-size="15" fill="#ece6da" font-weight="700"><text x="42" y="82">1~3일 · 배우기</text><text x="246" y="82">4~7일 · 넓히기</text><text x="520" y="82">8~10일 · 의심</text><text x="724" y="82">11~12일 · 끝</text></g>
+<g font-size="13" fill="#ece6da">
+<text x="42" y="122">성냥, 걸어서 줍기</text><text x="42" y="144">체 하나</text><text x="42" y="166">주문 1개씩</text>
+<text x="246" y="122">탈것, 드론, 중간 무기</text><text x="246" y="144">자석 선별기 수리</text><text x="246" y="166">주문·꾸러미 셋 중 하나</text>
+<text x="520" y="122">헬기, 항공 무기</text><text x="520" y="144">가마 수리</text><text x="520" y="166">특별한 밤 (순찰, 폭풍)</text>
+<text x="724" y="122">위성, 마지막 숲</text><text x="724" y="144">마지막 주문</text><text x="724" y="166">집하장을 태운다</text>
+</g>
+<g font-size="13" fill="#a79f90">
+<text x="42" y="206">"왜 재를?"</text><text x="246" y="206">"여기는 광산이었다"</text><text x="520" y="206">"이 사람은 누구인가"</text><text x="724" y="206">두 번 터진다</text>
+</g>
+<text x="30" y="36" font-size="14" fill="#a79f90">위: 손에 들어오는 것 · 아래: 플레이어가 품는 물음</text>
+</svg>
+<div class="tw"><table>
+<tr><th>날</th><th>새로 열리는 것</th><th>밤에 듣고 보는 것</th></tr>
+<tr><td class="n">1</td><td>천막, 통, 첫 밤불. 재 손질 없음.</td><td>수거기가 처음 온다. 조종사: "새 사람이네."</td></tr>
+<tr><td class="n">2</td><td>체. 첫 주문.</td><td>뉴스: 무인도에서 연기 목격.</td></tr>
+<tr><td class="n">3</td><td>주문 셋 중 하나 고르기.</td><td>집하장의 녹슨 표지판(광업소 이름)을 읽을 수 있게 된다.</td></tr>
+<tr><td class="n">4</td><td>꾸러미. 순찰 헬기가 낮에 돌기 시작.</td><td>뉴스: 산불, 자연 발화로 보기 어렵다.</td></tr>
+<tr><td class="n">5</td><td>자석 선별기 수리.</td><td>수거기 상자에 적힌 금속 기호. 조종사: "이건 색이 좋아."</td></tr>
+<tr><td class="n">6</td><td>두 번째 야영 자리(먼 숲용 임시 천막).</td><td>뉴스: 희귀 금속 밀반출 수사.</td></tr>
+<tr><td class="n">7</td><td>첫 특별한 밤: 순찰 헬기가 밤에 뜬다. 불을 끄고 기다린다.</td><td>무전: "오늘은 못 보낸다. 불 꺼." 순찰 시각을 미리 알고 있다.</td></tr>
+<tr><td class="n">8</td><td>가마 수리.</td><td>벽의 날짜 표시, 다 쓴 성냥갑. 내가 처음이 아니다.</td></tr>
+<tr><td class="n">9</td><td>폭풍 전야: 내일 종일 비.</td><td>조종사가 혼자 내려와 길게 말한다. "그 양반, 낮에는 저 헬기에 타."</td></tr>
+<tr><td class="n">10</td><td>비 오는 날. 불이 잘 안 붙고, 기름과 항공 무기가 빛을 본다.</td><td>뉴스: 관리 책임자 인터뷰 예고.</td></tr>
+<tr><td class="n">11</td><td>마지막 숲.</td><td>무전: "내일이면 배가 간다."</td></tr>
+<tr><td class="n">12</td><td>마지막 지시.</td><td>아래 '끝' 참고.</td></tr>
+</table></div>
+<p class="draft">날짜는 목표 속도입니다. 실제로는 "섬의 몇 %를 태웠나"로 단계가 열리고, 날짜는 그 진행이 느릴 때의 하한선으로만 씁니다. 빨리 하는 사람이 이야기를 건너뛰지 않게 하려는 것입니다.</p>
+
+<h2>이야기 — 무엇을 언제 알게 되나</h2>
+<p>주인공은 끝까지 말로 정리하지 않습니다. 설명하는 장면은 없고, 플레이어가 물건과 흘린 말을 맞춰 눈치챕니다.</p>
+<div class="tw"><table>
+<tr><th>통로</th><th>역할</th><th>예</th></tr>
+<tr><td>무전 속 목소리</td><td>지시. 사무적이고 짧다. 가끔 아는 것이 너무 많다.</td><td>"세 시에 돈다. 그 전에 끝내."</td></tr>
+<tr><td>수거기 조종사</td><td>단서를 흘린다. 말이 많고 주인공을 딱하게 여긴다.</td><td>"전 사람은 아흐레 만에 나갔지. 나갔다고 들었어."</td></tr>
+<tr><td>라디오 뉴스</td><td>바깥 세상이 이 불을 어떻게 보는지.</td><td>"방화 가능성을 열어 두고…"</td></tr>
+<tr><td>집하장의 물건</td><td>이 섬이 무엇이었는지, 전에 누가 있었는지.</td><td>표지판, 광석 표본 상자, 벽의 날짜, 수첩 쪽지</td></tr>
+</table></div>
+<h3>끝 — 두 번 터진다</h3>
+<ol>
+<li><b>마지막 지시는 "거기도 태워."</b> 12일 동안 고치고 넓힌 집하장을, 천막과 무전기까지 플레이어가 직접 태운다. 증거를 없앤 사람이 나다.</li>
+<li><b>배는 약속대로 온다.</b> 본토 항구에 경찰이 기다린다. 끝 화면의 뉴스에서 "사상 최악의 방화범"을 말하는 관리 책임자의 목소리가 무전 속 그 목소리다. 마지막 줄은 지금 그대로 "현장에서 무전기는 발견되지 않았다."</li>
+</ol>
+<p>지금 있는 끝 화면과 문구를 그대로 쓰고 뜻만 뒤집습니다. 재플레이에서는 첫날 무전부터 다르게 들립니다.</p>
+
+<h2>보이는 것과 들리는 것</h2>
+<div class="tw"><table>
+<tr><th>때</th><th>빛과 색</th><th>소리</th></tr>
+<tr><td>아침</td><td>낮게 깔린 연기, 차가운 푸른빛에서 노란빛으로. 재밭에서 김이 오른다.</td><td>식어 가는 숯이 튀는 소리, 새소리 없음(날이 갈수록 조용해진다).</td></tr>
+<tr><td>낮</td><td>지금 그대로. 연기가 짙어질수록 해가 흐려진다.</td><td>지금 그대로. 오후에 멀리서 헬기 소리.</td></tr>
+<tr><td>해 질 녘</td><td>하늘이 붉어지고 그림자가 길어진다. 집하장 랜턴이 유일한 흰빛.</td><td>무전 잡음이 커진다. 바람 소리.</td></tr>
+<tr><td>밤</td><td>지평선의 불빛이 유일한 조명. 랜턴과 설비의 작업등은 좁게만 비춘다.</td><td>헬기 날개, 설비 돌아가는 쇳소리, 라디오.</td></tr>
+</table></div>
+<ul>
+<li><b>집하장은 날마다 달라집니다.</b> 설비가 하나씩 살아나고, 상자와 빈 기름통이 쌓이고, 둘레의 숲이 재밭으로 물러납니다. 진행도가 숫자 대신 풍경으로 보입니다.</li>
+<li><b>빛나는 표시는 쓰지 않습니다.</b> 길 안내는 랜턴 불빛과 연기 기둥, 주문 대상은 지도에 손으로 그은 듯한 테두리로만 보여 줍니다.</li>
+<li><b>밤 화면은 장부와 수첩입니다.</b> 정산표는 종이 장부, 주문은 무전을 받아 적은 쪽지, 지도는 낡은 광산 도면 위에 덧그린 것. 게임 메뉴처럼 보이지 않게 합니다.</li>
+</ul>
+
+<h2>멀티 — 이야기로도 어색하지 않게</h2>
+<div class="tw"><table>
+<tr><th>상황</th><th>이야기 속 설명</th></tr>
+<tr><td>친구가 들어온다</td><td>밤 수거기가 한 사람을 더 내려놓는다. 조종사: "하나 더 보냈대." 그 사람도 약을 먹고 깬 처지다.</td></tr>
+<tr><td>재가 공용이다</td><td>통이 하나고 장부도 하나다. 목소리는 사람이 아니라 통을 센다.</td></tr>
+<tr><td>산 것은 각자</td><td>상자마다 받는 사람 표시가 붙어 온다.</td></tr>
+<tr><td>친구가 나간다</td><td>다음 수거기를 타고 갔다. 조종사가 한마디 한다.</td></tr>
+<tr><td>낮 도중에 들어온다</td><td>작은 드론은 사람을 못 태운다. 그래서 그날 밤 수거기 때 합류하고, 그 전까지는 집하장에서 구경한다. (시험 후 답답하면 바로 합류로 바꿈)</td></tr>
+<tr><td>배 약속</td><td>배는 한 척이고 모두에게 같은 약속을 했다. 끝도 함께 맞는다.</td></tr>
+</table></div>
+<p>대사는 사람 수에 따라 바뀝니다("너" → "너희"). 끝 화면 뉴스도 "방화 용의자 3명"처럼 맞춥니다(지금도 멀티용 끝 문구가 있습니다).</p>
+
+<h2>지금 게임에서 바뀌는 것</h2>
+<div class="tw"><table>
+<tr><th>항목</th><th>지금</th><th>바뀐 뒤</th></tr>
+<tr><td>시간</td><td>시간 흐름 없음</td><td>낮·해 질 녘·밤이 흐른다. 판을 열어도 혼자 하기에서는 시간이 멈춘다.</td></tr>
+<tr><td>강화·무기·작업대</td><td>언제든</td><td class="ok">그대로 언제든</td></tr>
+<tr><td>재 값</td><td>부으면 바로</td><td>부으면 바로 기본값. 밤에 손질한 만큼 더 받는다.</td></tr>
+<tr><td>드론이 모으는 재</td><td>실시간</td><td>실시간 + 자는 동안 밤불 몫</td></tr>
+<tr><td>끝</td><td>숲을 다 태우면</td><td>마지막 밤에 집하장을 태우면</td></tr>
+<tr><td>옛 저장</td><td></td><td>이어 열면 "n일째 아침"으로 시작. 강화와 지갑은 그대로.</td></tr>
+<tr><td>성냥 5개 시작 등 v0.7 규칙</td><td></td><td class="ok">그대로</td></tr>
+</table></div>
+
+<h2>걱정되는 점</h2>
+<div class="tw"><table>
+<tr><th>걱정</th><th>대비</th></tr>
+<tr><td>밤이 매일 반복되는 숙제가 된다</td><td>"그냥 넘기기"로 15초 안에 잘 수 있다. 설비가 늘면 손질할 거리도 달라진다. 3단계 시험판에서 재미없으면 손질을 빼고 주문·꾸러미만 남긴다.</td></tr>
+<tr><td>한창 태우는데 해가 진다</td><td>돌아오기는 강제가 아니다. 안 돌아오면 그 밤의 손질·주문만 놓치고, 수거기는 통을 비워 간다.</td></tr>
+<tr><td>밤사이 번짐이 무겁다</td><td>자는 동안에는 그리지 않고 계산만 한다. 지도 위 선만 움직인다. 1단계에서 먼저 잰다.</td></tr>
+<tr><td>밤불이 너무 세서 낮이 필요 없어진다</td><td>밤불은 줍지 않은 재를 땅에 남긴다. 아침에 주워야 내 것이다. 드론이 모으는 몫에는 상한을 둔다.</td></tr>
+<tr><td>손질 수입이 밸런스를 흔든다</td><td>손질 몫을 하루 수입의 20~30%로 묶고 시작한다. 숫자는 한 번만 보정한다.</td></tr>
+<tr><td>이야기가 너무 일찍 읽힌다</td><td>단서는 섬 진행도로 열린다. 조종사의 결정적인 말은 9일째 이후로 둔다.</td></tr>
+</table></div>
+
+<h2>가장 작게 만들면</h2>
+<p>전부를 한 번에 만들지 않습니다. 아래 순서로 만들고, 각 단계에서 해 보신 뒤 다음으로 갑니다.</p>
+<div class="tw"><table>
+<tr><th>단계</th><th>들어가는 것</th><th>확인할 것</th></tr>
+<tr><td class="n">1</td><td>천막, 해 질 녘 신호, 잠들면 다음 날, 밤사이 번짐과 아침 결과</td><td>돌아와서 자는 맛이 있는가</td></tr>
+<tr><td class="n">2</td><td>수거기 장면, 정산표, 주문 하나</td><td>주문이 낮의 방향을 바꾸는가</td></tr>
+<tr><td class="n">3</td><td>재 손질(고르고 지켜보기), 설비 고치기</td><td>밤이 숙제가 아니라 놀이인가</td></tr>
+<tr><td class="n">4</td><td>꾸러미, 조종사 대사, 뉴스, 단서</td><td>매일이 달라지는가, 이야기가 읽히는가</td></tr>
+<tr><td class="n">5</td><td>멀티 규칙, 지금 저장 이어 열기, 밸런스</td><td></td></tr>
+</table></div>
+
+<h2>납득이 필요한 지점</h2>
+<ol>
+<li><b>낮은 지금과 같다.</b> 강화와 무기는 낮에도 다 된다. 추가되는 것은 주문 막대와 순찰 헬기뿐이다.</li>
+<li><b>밤의 중심은 재 손질이다.</b> 낮에 어떤 숲을 태웠는지가 밤에 다시 의미를 갖는다.</li>
+<li><b>밤에만 자라는 것은 설비다.</b> 낮의 강화와 겹치지 않는다.</li>
+<li><b>주문과 꾸러미가 내일을 정한다.</b> 영구적인 힘이 아니라 하루치 계획이다.</li>
+<li><b>밤불이 가장 큰 보상이다.</b> 자기 전의 선택을 아침에 눈으로 본다.</li>
+</ol>
+<p>이 다섯 가지가 괜찮으시면 1단계 시험판부터 만들겠습니다. 다르게 보시는 곳이 있으면 그 번호만 알려 주세요.</p>
+</main>
+</body>
+</html>
