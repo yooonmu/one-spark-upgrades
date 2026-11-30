@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>불씨 하나 · 주인공의 방</title>
+<style>
+:root{--bg:#15130f;--panel:#1e1b16;--line:#35302a;--text:#ece6da;--dim:#a79f90;--acc:#e2672a;--ok:#8fbf6a;--open:#d9b04a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:900px;margin:0 auto;padding:36px 20px 80px}
+h1{font-size:26px;margin:0 0 8px}
+h2{font-size:21px;margin:52px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 6px}
+p{margin:8px 0}
+.lead{color:var(--dim)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-top:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;white-space:nowrap}
+td.n{white-space:nowrap}
+.ok{color:var(--ok)} .open{color:var(--open)}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+.box{background:var(--panel);padding:16px 20px;margin:14px 0}
+svg{display:block;width:100%;height:auto;margin:14px 0 6px;background:#0f0e0b}
+.cap{color:var(--dim);font-size:14px;margin:0 0 10px}
+svg text{font-family:"Pretendard","Malgun Gothic",sans-serif}
+</style>
+</head>
+<body>
+<main>
+<h1>불씨 하나 · 주인공의 방</h1>
+<p class="lead">하루가 끝나면 돌아오는 방 한 칸. 걸어 다니지 않고 앉은 자리에서 둘러보며, 방 안의 물건을 마우스로 눌러 모든 일을 합니다. 그림은 구도를 보여 주는 약도입니다. 이전의 "하루 한 바퀴" 안(재 손질, 정해진 밤 순서)은 폐기했습니다.</p>
+
+<div class="box">
+<span class="ok">■ 정해진 것</span> &nbsp; <span class="open">■ 아직 정할 것</span><br>
+표와 목록에서 이 두 색으로 구분했습니다.
+</div>
+
+<h2>1. 방은 이렇게 보인다</h2>
+<svg viewBox="0 0 900 470" role="img" aria-label="방 전체 시점">
+<rect width="900" height="470" fill="#1a1713"/>
+<path d="M0,0 L140,70 L760,70 L900,0z" fill="#221e19"/>
+<path d="M0,470 L140,360 L760,360 L900,470z" fill="#2a251f"/>
+<path d="M0,0 L140,70 L140,360 L0,470z" fill="#1f1b17"/>
+<path d="M900,0 L760,70 L760,360 L900,470z" fill="#1f1b17"/>
+<rect x="140" y="70" width="620" height="290" fill="#26211b"/>
+<!-- 창 -->
+<rect x="390" y="110" width="150" height="100" fill="#3b2a22"/><rect x="396" y="116" width="138" height="88" fill="#6a3a24"/>
+<path d="M396,180 q30,-20 60,-6 q40,14 78,-10 l0,40 l-138,0z" fill="#241a15"/><path d="M465,116 v88 M396,160 h138" stroke="#3b2a22" stroke-width="3"/>
+<text x="465" y="232" font-size="13" fill="#a79f90" text-anchor="middle">창 · 오늘 태운 숲</text>
+<!-- 지도 -->
+<rect x="170" y="100" width="130" height="96" fill="#b9ab8a"/><path d="M190,150 q30,-34 60,-10 q26,18 30,-14" fill="none" stroke="#6b5a3a" stroke-width="2"/><circle cx="236" cy="150" r="20" fill="#3a2a22" opacity="0.6"/>
+<text x="235" y="216" font-size="13" fill="#ece6da" text-anchor="middle">벽 지도</text>
+<!-- 종이 -->
+<g fill="#d8cdb4"><rect x="320" y="104" width="34" height="44"/><rect x="326" y="156" width="30" height="38" transform="rotate(-5 341 175)"/></g>
+<text x="338" y="216" font-size="13" fill="#ece6da" text-anchor="middle">벽 종이</text>
+<!-- TV -->
+<rect x="580" y="230" width="110" height="20" fill="#3a332b"/><rect x="592" y="168" width="86" height="62" fill="#2b2f33"/><rect x="600" y="176" width="58" height="46" fill="#55707a"/><circle cx="668" cy="186" r="4" fill="#8a8377"/><circle cx="668" cy="202" r="4" fill="#8a8377"/>
+<text x="635" y="270" font-size="13" fill="#ece6da" text-anchor="middle">TV</text>
+<!-- 문 -->
+<path d="M790,120 L850,96 L850,420 L790,372z" fill="#4a3a2a"/><circle cx="800" cy="256" r="4" fill="#b9ab8a"/>
+<text x="820" y="446" font-size="13" fill="#ece6da" text-anchor="middle">문</text>
+<!-- 사물함 -->
+<path d="M30,110 L110,134 L110,372 L30,420z" fill="#3c4a44"/><path d="M70,122 L70,396" stroke="#26302c" stroke-width="2"/>
+<text x="70" y="446" font-size="13" fill="#ece6da" text-anchor="middle">사물함</text>
+<!-- 작업대 -->
+<path d="M150,330 h230 l30,60 h-290z" fill="#5a4a36"/><rect x="170" y="390" width="10" height="50" fill="#3a2f22"/><rect x="380" y="390" width="10" height="50" fill="#3a2f22"/>
+<rect x="210" y="312" width="110" height="12" fill="#7a7468"/><rect x="300" y="306" width="30" height="10" fill="#57504a"/>
+<text x="270" y="458" font-size="13" fill="#ece6da" text-anchor="middle">작업대</text>
+<!-- 무전기 -->
+<rect x="440" y="312" width="52" height="34" fill="#39403a"/><path d="M484,312 v-40" stroke="#8a8377" stroke-width="2"/><circle cx="454" cy="329" r="7" fill="#22261f"/>
+<text x="466" y="366" font-size="13" fill="#ece6da" text-anchor="middle">무전기</text>
+<!-- 침대 -->
+<path d="M540,380 h200 l30,60 h-260z" fill="#4c4a40"/><path d="M700,380 h40 l14,28 h-46z" fill="#b9ab8a"/>
+<text x="650" y="458" font-size="13" fill="#ece6da" text-anchor="middle">침대</text>
+<!-- 랜턴 -->
+<circle cx="450" cy="76" r="8" fill="#f6d27a"/><circle cx="450" cy="76" r="60" fill="#f6d27a" opacity="0.06"/>
+</svg>
+<p class="cap">옛 광산 집하장의 관리소 안. 랜턴 하나가 방을 비추고, 창밖으로는 오늘 태운 숲이 아직 붉게 보인다.</p>
+
+<h3>조작</h3>
+<div class="tw"><table>
+<tr><th>동작</th><th>결과</th></tr>
+<tr><td class="ok">마우스를 화면 가장자리로</td><td>고개가 그쪽으로 살짝 돌아간다. 걷지는 않는다.</td></tr>
+<tr><td class="ok">물건에 마우스를 올림</td><td>물건 이름이 작게 뜬다. 빛나는 테두리는 없다.</td></tr>
+<tr><td class="ok">물건을 누름</td><td>시점이 그 물건 앞으로 다가가고, 그 물건의 화면이 열린다.</td></tr>
+<tr><td class="ok">ESC 또는 우클릭</td><td>방 전체 시점으로 돌아온다.</td></tr>
+</table></div>
+
+<h2>2. 하루의 흐름</h2>
+<svg viewBox="0 0 900 190" role="img" aria-label="하루 흐름">
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#a79f90"/></marker></defs>
+<g font-size="15" fill="#ece6da">
+<rect x="20" y="50" width="180" height="80" fill="#1e1b16"/><text x="110" y="84" text-anchor="middle" font-weight="700">방 · 아침</text><text x="110" y="108" text-anchor="middle" font-size="13" fill="#a79f90">무기 4개와 탈것 고르기</text>
+<rect x="250" y="50" width="180" height="80" fill="#1e1b16"/><text x="340" y="84" text-anchor="middle" font-weight="700">문</text><text x="340" y="108" text-anchor="middle" font-size="13" fill="#a79f90">현장으로 나간다</text>
+<rect x="480" y="50" width="180" height="80" fill="#1e1b16"/><text x="570" y="84" text-anchor="middle" font-weight="700">현장 · 낮</text><text x="570" y="108" text-anchor="middle" font-size="13" fill="#a79f90">태우고 줍고 붓는다</text>
+<rect x="710" y="50" width="170" height="80" fill="#1e1b16"/><text x="795" y="84" text-anchor="middle" font-weight="700">방 · 밤</text><text x="795" y="108" text-anchor="middle" font-size="13" fill="#a79f90">준비하고 침대로</text>
+</g>
+<g stroke="#a79f90" stroke-width="2" fill="none"><path d="M202,90 h44" marker-end="url(#ar)"/><path d="M432,90 h44" marker-end="url(#ar)"/><path d="M662,90 h44" marker-end="url(#ar)"/><path d="M795,132 v30 h-685 v-28" marker-end="url(#ar)"/></g>
+<text x="450" y="180" font-size="13" fill="#a79f90" text-anchor="middle">침대를 누르면 다음 날 아침</text>
+</svg>
+<ul>
+<li class="ok">하루가 끝나면 자동으로 방에 돌아온다. 일찍 돌아갈 수도 있다.</li>
+<li class="ok">방에 돌아오면 그날은 끝이다. 낮에 들렀다 다시 나가지 않는다.</li>
+<li class="ok">게임을 켰을 때의 첫 화면도 이 방이다. 문을 누르면 이어 하기.</li>
+<li class="open">초반 사흘은 하루를 짧게(4~5분) 해서 방에 자주 돌아오게 할지. 새 무기를 밤에만 살 수 있어서, 이렇게 하지 않으면 첫날 내내 성냥만 쓴다.</li>
+</ul>
+
+<h2>3. 물건마다 하는 일</h2>
+<div class="tw"><table>
+<tr><th>물건</th><th>누르면</th><th>상태</th></tr>
+<tr><td class="n">작업대</td><td>무기별 강화와 개조. 무기가 작업대 위에 놓이고 부품이 붙는 것이 보인다.</td><td class="ok">정해짐 (세부는 4장)</td></tr>
+<tr><td class="n">사물함</td><td>내일 들고 나갈 무기 4개와 탈것을 고른다. 현장에서는 1~4번만 쓴다.</td><td class="ok">정해짐</td></tr>
+<tr><td class="n">무전기</td><td>새 무기와 탈것을 주문한다. 다음 날 아침 착륙장에 도착한다. 목소리와의 대화도 여기서.</td><td class="open">제안</td></tr>
+<tr><td class="n">벽 종이</td><td>임무와 이야기 단서를 본다.</td><td class="ok">정해짐 (내용은 앞으로)</td></tr>
+<tr><td class="n">TV</td><td>뉴스를 본다. 바깥 세상이 이 불을 어떻게 보는지.</td><td class="ok">정해짐 (내용은 앞으로)</td></tr>
+<tr><td class="n">벽 지도</td><td>섬을 얼마나 태웠는지, 내일 어디로 갈지.</td><td class="open">제안</td></tr>
+<tr><td class="n">침대</td><td>자고 다음 날로 간다.</td><td class="ok">정해짐</td></tr>
+<tr><td class="n">문</td><td>고른 장비를 들고 현장으로 나간다.</td><td class="ok">정해짐</td></tr>
+</table></div>
+
+<h2>4. 강화 나누기</h2>
+<p>기준은 한 문장입니다. <b>불이 세지는 것은 현장에서, 내 장비는 방에서.</b></p>
+<div class="tw"><table>
+<tr><th></th><th>현장 (TAB 강화 판)</th><th>방</th></tr>
+<tr><td class="n">무엇</td><td class="ok">불, 재, 나르기 갈래</td><td class="ok">무기 갈래, 새 무기, 탈것</td></tr>
+<tr><td class="n">느낌</td><td>태우다가 30초마다 하나. 사는 즉시 눈앞의 불이 달라진다.</td><td>앉아서 살펴보고 고른다. 내일을 준비한다.</td></tr>
+<tr><td class="n">바뀌는 점</td><td>무기 갈래와 상점이 빠진다.</td><td>지금 현장에 있는 작업대가 방으로 옮겨 온다.</td></tr>
+</table></div>
+
+<h3>방에 새로 넣는 것 <span class="open">(제안)</span></h3>
+<div class="tw"><table>
+<tr><th>이름</th><th>내용</th><th>왜 넣나</th></tr>
+<tr><td class="n">무기 개조</td><td>무기 숙련이 오르면 개조 칸이 열리고, 성격이 다른 둘 중 하나를 단다. 예: 화염방사기 "멀리 좁게" / "가까이 넓게". 작업대에서 바꿔 달 수 있다.</td><td>숫자가 아니라 선택이다. 내일 갈 숲에 맞춰 고르게 된다.</td></tr>
+<tr><td class="n">칸 늘리기</td><td>무기 2칸으로 시작해 3칸, 4칸으로 늘린다. 탈것의 짐칸(기름통, 예비 가스)도 늘린다.</td><td>초반에 고를 것이 적을 때 빈칸이 남지 않고, 방에서만 얻는 성장이 생긴다.</td></tr>
+<tr><td class="n">방 설비</td><td>발전기를 고치면 TV가 켜진다. 충전대를 놓으면 드론이 밤새 재를 모은다. 지도에 정찰 기록을 붙이면 숲마다 재 값이 보인다.</td><td>살 때마다 방에 물건이 실제로 생긴다. 방이 진행도를 보여 준다.</td></tr>
+</table></div>
+<p><b>값은 전부 재입니다.</b> 다만 개조 칸은 숙련으로, 설비는 벽의 임무로 먼저 열려야 살 수 있습니다. 재 값은 지금과 같아 밸런스를 흔들지 않고, 돌아올 때마다 "오늘 새로 열린 것"이 생깁니다.</p>
+
+<h2>5. 멀티 — 한 방에 함께</h2>
+<svg viewBox="0 0 900 250" role="img" aria-label="멀티 방">
+<rect width="900" height="250" fill="#1a1713"/>
+<rect x="40" y="30" width="820" height="190" fill="#26211b"/>
+<g font-size="13" fill="#ece6da" text-anchor="middle">
+<rect x="70" y="150" width="130" height="46" fill="#4c4a40"/><text x="135" y="214">내 침대</text>
+<rect x="230" y="150" width="130" height="46" fill="#4c4a40"/><text x="295" y="214">친구 침대</text>
+<circle cx="295" cy="140" r="9" fill="#d8c9ad"/><rect x="286" y="150" width="18" height="10" fill="#6b7c8f"/>
+<rect x="430" y="130" width="170" height="30" fill="#5a4a36"/><text x="515" y="180">작업대</text>
+<circle cx="560" cy="106" r="9" fill="#d8c9ad"/><rect x="552" y="115" width="16" height="26" fill="#8f6b6b"/>
+<rect x="680" y="60" width="90" height="60" fill="#55707a"/><text x="725" y="140">TV</text>
+<rect x="90" y="50" width="110" height="70" fill="#b9ab8a"/><text x="145" y="138">벽 지도</text>
+</g>
+<text x="560" y="88" font-size="12" fill="#a79f90" text-anchor="middle">친구 2</text><text x="295" y="122" font-size="12" fill="#a79f90" text-anchor="middle">친구 1 (누움)</text>
+</svg>
+<p class="cap">친구가 물건을 누르면 그 앞에 가 있는 모습이 보인다. 누가 무엇을 하는지, 누가 잘 준비를 마쳤는지 방만 봐도 안다.</p>
+<div class="tw"><table>
+<tr><th>함께 쓰는 것</th><th>내 것</th></tr>
+<tr><td>벽 지도와 임무, TV, 무전기, 재 장부, 방 설비</td><td>작업대에서 만지는 내 무기, 내 사물함, 내 침대</td></tr>
+</table></div>
+<ul>
+<li class="ok">재가 공용이므로 방도 하나다.</li>
+<li class="open">모두 자기 침대를 누르면 다음 날로 간다. 침대는 사람 수만큼 놓인다.</li>
+<li class="open">친구가 들어오면 침대가 하나 늘어난다. 이야기로는 "한 명 더 보냈다".</li>
+</ul>
+
+<h2>6. 설정과 이야기</h2>
+<div class="tw"><table>
+<tr><th>항목</th><th>내용</th><th>상태</th></tr>
+<tr><td class="n">섬과 재</td><td>옛 광산 섬. 나무가 땅속 금속을 빨아올렸고, 금속은 재에 남는다.</td><td class="ok">정해짐</td></tr>
+<tr><td class="n">주인공</td><td>무엇을 캐는지 모른 채 시작해 천천히 눈치챈다. 끝에서 터뜨린다.</td><td class="ok">정해짐</td></tr>
+<tr><td class="n">목소리</td><td>정체를 천천히 밝힌다.</td><td class="ok">정해짐</td></tr>
+<tr><td class="n">목소리의 정체</td><td>이 섬의 보호구역 관리 책임자.</td><td class="open">제안</td></tr>
+<tr><td class="n">끝</td><td>방(집하장)을 내 손으로 태운다. 끝 화면 뉴스의 목소리가 무전 속 그 사람이다.</td><td class="open">제안</td></tr>
+<tr><td class="n">방의 변화</td><td>날이 갈수록 벽에 종이가 늘고, 설비가 생기고, 창밖 숲이 재밭으로 바뀐다.</td><td class="open">제안</td></tr>
+</table></div>
+<p>이야기는 방의 물건들이 나릅니다. TV는 바깥의 시선, 벽 종이는 임무와 주운 단서, 무전기는 목소리, 창은 내가 한 일입니다.</p>
+
+<h2>7. 지금 게임에서 바뀌는 것</h2>
+<div class="tw"><table>
+<tr><th>항목</th><th>지금</th><th>바뀐 뒤</th></tr>
+<tr><td>첫 화면</td><td>제목 메뉴</td><td>방. 문이 "이어 하기".</td></tr>
+<tr><td>무기 고르기</td><td>가진 무기 10종을 번호로 전부</td><td>사물함에서 4개를 골라 1~4번</td></tr>
+<tr><td>작업대, 무기 강화, 상점</td><td>현장에서 언제든</td><td>방에서만</td></tr>
+<tr><td>불·재·나르기 강화</td><td>현장 TAB 판</td><td class="ok">그대로</td></tr>
+<tr><td>하루</td><td>구분 없음</td><td>낮이 끝나면 방으로</td></tr>
+<tr><td>옛 저장</td><td></td><td>이어 열면 방에서 시작. 강화와 재는 그대로.</td></tr>
+</table></div>
+
+<h2>8. 만드는 순서</h2>
+<div class="tw"><table>
+<tr><th>단계</th><th>들어가는 것</th><th>확인할 것</th></tr>
+<tr><td class="n">1</td><td>방 시험판: 작업대, 벽 종이, TV, 침대, 문. 둘러보고 누르고 돌아오기.</td><td>둘러보고 누르는 느낌이 좋은가</td></tr>
+<tr><td class="n">2</td><td>사물함에서 무기 4개와 탈것 고르기, 문으로 나가기, 하루가 끝나면 돌아오기</td><td>골라 나가는 맛이 있는가</td></tr>
+<tr><td class="n">3</td><td>작업대와 무전기로 강화·주문 옮기기, 새로 넣는 것 세 가지</td><td>방에 돌아올 이유가 충분한가</td></tr>
+<tr><td class="n">4</td><td>멀티 한 방, 첫 화면을 방으로</td><td></td></tr>
+<tr><td class="n">5</td><td>임무, TV, 단서 내용 채우기</td><td></td></tr>
+</table></div>
+
+<h2>정해 주실 것</h2>
+<ol>
+<li>새로 넣는 세 가지(무기 개조, 칸 늘리기, 방 설비) 중 빼거나 바꿀 것이 있나요?</li>
+<li>초반 사흘은 하루를 짧게 해서 방에 자주 돌아오게 할까요?</li>
+<li>탈것은 한 번에 하나만 골라 나갈까요?</li>
+<li>1단계 방 시험판부터 만들어도 될까요?</li>
+</ol>
+</main>
+</body>
+</html>
