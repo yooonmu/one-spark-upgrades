@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>불씨 하나 · 게임 흐름</title>
+<style>
+:root{--bg:#15130f;--panel:#1e1b16;--line:#35302a;--text:#ece6da;--dim:#a79f90;--ok:#8fbf6a;--open:#d9b04a;--no:#d4735e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:960px;margin:0 auto;padding:36px 20px 80px}
+h1{font-size:26px;margin:0 0 8px}
+h2{font-size:21px;margin:56px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:8px 0}
+.lead{color:var(--dim)}
+img{display:block;width:100%;height:auto;margin:14px 0 8px}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-top:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;white-space:nowrap}
+td.n{white-space:nowrap}
+.ok{color:var(--ok)} .open{color:var(--open)} .no{color:var(--no)}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+.box{background:var(--panel);padding:16px 20px;margin:14px 0}
+.q{background:var(--panel);padding:12px 18px;margin:10px 0}
+.q b{color:var(--open)}
+svg{display:block;width:100%;height:auto;margin:14px 0 6px;background:#0f0e0b}
+svg text{font-family:"Pretendard","Malgun Gothic",sans-serif}
+</style>
+</head>
+<body>
+<main>
+<h1>불씨 하나 · 게임 흐름</h1>
+<p class="lead">지금 만들어진 시험판의 실제 화면으로 한 판의 흐름을 따라갑니다. 단계마다 아직 비어 있는 부분을 적었습니다. 채우고 싶은 칸의 번호(예: "3-2")로 답해 주시면 됩니다.</p>
+<div class="box"><span class="ok">■ 만들어짐</span> &nbsp; <span class="open">■ 방향만 정해짐, 내용은 비어 있음</span> &nbsp; <span class="no">■ 아직 정해지지 않음</span></div>
+
+<h2>한눈에 보기</h2>
+<svg viewBox="0 0 940 300" role="img" aria-label="한 판의 흐름">
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#a79f90"/></marker></defs>
+<g font-size="15" fill="#ece6da" text-anchor="middle">
+<rect x="20" y="60" width="150" height="76" fill="#1e1b16"/><text x="95" y="92" font-weight="700">1 방의 아침</text><text x="95" y="116" font-size="13" fill="#a79f90">상자, 날씨, 준비</text>
+<rect x="205" y="60" width="150" height="76" fill="#1e1b16"/><text x="280" y="92" font-weight="700">2 짐 싸기</text><text x="280" y="116" font-size="13" fill="#a79f90">무기 4개와 탈것</text>
+<rect x="390" y="60" width="150" height="76" fill="#1e1b16"/><text x="465" y="92" font-weight="700">3 문</text><text x="465" y="116" font-size="13" fill="#a79f90">현장으로</text>
+<rect x="575" y="60" width="150" height="76" fill="#1e1b16"/><text x="650" y="92" font-weight="700">4 낮 10분</text><text x="650" y="116" font-size="13" fill="#a79f90">태우고 줍고 붓는다</text>
+<rect x="760" y="60" width="160" height="76" fill="#1e1b16"/><text x="840" y="92" font-weight="700">5 방의 저녁</text><text x="840" y="116" font-size="13" fill="#a79f90">강화, 방송, 잠</text>
+<rect x="390" y="210" width="150" height="66" fill="#1e1b16"/><text x="465" y="240" font-weight="700">6 정산</text><text x="465" y="262" font-size="13" fill="#a79f90">10일째 밤</text>
+<rect x="150" y="210" width="170" height="66" fill="#1e1b16"/><text x="235" y="240" font-weight="700">7 상금으로 사기</text><text x="235" y="262" font-size="13" fill="#a79f90">새 판에도 남는다</text>
+</g>
+<g stroke="#a79f90" stroke-width="2" fill="none">
+<path d="M172,98 h29" marker-end="url(#ar)"/><path d="M357,98 h29" marker-end="url(#ar)"/><path d="M542,98 h29" marker-end="url(#ar)"/><path d="M727,98 h29" marker-end="url(#ar)"/>
+<path d="M840,138 v32 h-745 v-30" marker-end="url(#ar)"/>
+<path d="M840,170 v72 h-296" marker-end="url(#ar)"/>
+<path d="M388,243 h-64" marker-end="url(#ar)"/>
+<path d="M148,243 h-90 v-103" marker-end="url(#ar)"/>
+</g>
+<text x="470" y="190" font-size="13" fill="#a79f90" text-anchor="middle">침대: 다음 날 (1~9일째)</text>
+<text x="700" y="234" font-size="13" fill="#a79f90" text-anchor="middle">10일째 밤</text>
+<text x="60" y="296" font-size="13" fill="#a79f90">새 판 1일째</text>
+<text x="20" y="34" font-size="14" fill="#a79f90">한 판 = 10일. 태운 만큼 상금을 받고, 10일 안에 전부 태우면 게임을 깬 것이다.</text>
+</svg>
+
+<h2>0. 게임을 켰을 때</h2>
+<div class="tw"><table>
+<tr><th>번호</th><th>내용</th><th>상태</th></tr>
+<tr><td class="n">0-1</td><td>제목 메뉴에서 "이어 하기"를 누르면 방에서 시작한다.</td><td class="ok">만들어짐</td></tr>
+<tr><td class="n">0-2</td><td>제목 메뉴 자체를 없애고 방이 첫 화면이 된다(문 = 이어 하기).</td><td class="open">정해짐, 아직 안 만듦</td></tr>
+<tr><td class="n">0-3</td><td>처음 켠 사람에게 이 게임이 무엇인지 알려 주는 도입. 누가 나를 여기 데려왔고, 무엇을 약속했는가.</td><td class="no">비어 있음</td></tr>
+</table></div>
+<div class="q"><b>0-3</b> 첫 판의 첫 장면을 어떻게 열까요? 예: 계약서에 서명하는 손, 헬기에서 내려 숙소 문이 닫히는 장면, 아무 설명 없이 방에서 눈을 뜨고 TV가 켜지는 장면.</div>
+
+<h2>1. 방의 아침</h2>
+<img src="01_morning.png" alt="방의 아침">
+<p>제작진이 섬에 가져다 놓은 컨테이너 숙소입니다. WASD로 걷고, 화면 가운데 점으로 물건을 바라보면 이름이 뜨고, 누르면 다가갑니다.</p>
+<div class="tw"><table>
+<tr><th>번호</th><th>물건</th><th>하는 일</th><th>상태</th></tr>
+<tr><td class="n">1-1</td><td>무기함</td><td>무기와 탈것 고르기 (2장)</td><td class="ok">만들어짐</td></tr>
+<tr><td class="n">1-2</td><td>달력</td><td>지난 날에 X. 며칠째인지 보인다.</td><td class="ok">만들어짐</td></tr>
+<tr><td class="n">1-3</td><td>창</td><td>아침에는 안개 낀 숲, 저녁에는 붉은 능선과 연기.</td><td class="ok">만들어짐. 태운 만큼 바뀌지는 않음</td></tr>
+<tr><td class="n">1-4</td><td>문 앞 깜짝 상자</td><td>아침마다 시청자가 보낸 상자. 오늘만 쓰는 물건.</td><td class="open">넣기로 함, 물건 목록 없음</td></tr>
+<tr><td class="n">1-5</td><td>TV</td><td>내일 날씨, 오늘 내가 태운 장면, 진행자의 말.</td><td class="open">화면이 꺼져 있음</td></tr>
+<tr><td class="n">1-6</td><td>벽 지도</td><td>태운 곳, "오늘까지 여기" 선, 찾아낸 건물.</td><td class="open">섬 그림만 있음</td></tr>
+<tr><td class="n">1-7</td><td>벽 종이</td><td>이야기와 임무. 지금은 모은 상금과 지난 판 기록 한 줄.</td><td class="open">내용 없음</td></tr>
+<tr><td class="n">1-8</td><td>감시 카메라</td><td>천장 구석에 달려 있음.</td><td class="no">모양만 있음. 무엇을 할지 미정</td></tr>
+<tr><td class="n">1-9</td><td>방 소리</td><td></td><td class="no">없음</td></tr>
+</table></div>
+<div class="q"><b>1-4</b> 깜짝 상자에 무엇이 들어 있으면 좋을까요? 제안: 폭죽 상자, 조명탄, 살포 드론, 낡은 화염병 궤짝, 아직 못 산 무기의 하루치.</div>
+<div class="q"><b>1-5</b> TV에서 무엇이 나올까요? 진행자의 얼굴이 나오나요, 목소리와 숫자만 나오나요? 날마다 다른 말을 하려면 대사가 필요합니다.</div>
+<div class="q"><b>1-7</b> 벽 종이의 임무는 어떤 것일까요? 내기는 빼기로 했으니, 예를 들면 "북쪽 감시탑을 찾아라" 같은 길잡이일지, 이야기 단서일지.</div>
+<div class="q"><b>1-8</b> 카메라는 그냥 지켜보기만 할까요, 누르면 무언가 일어날까요(가리기, 부수기)?</div>
+
+<h2>2. 짐 싸기</h2>
+<img src="02_pack.png" alt="무기함에서 짐 싸기">
+<p>무기를 누르면 아래 배낭 칸으로 들어가고, 넣은 순서가 현장의 1~4번 키가 됩니다. 다시 누르면 빠집니다. 위 이름표는 탈것입니다.</p>
+<div class="tw"><table>
+<tr><th>번호</th><th>내용</th><th>상태</th></tr>
+<tr><td class="n">2-1</td><td>무기 4개까지 고르기, 넣은 순서 = 번호</td><td class="ok">만들어짐</td></tr>
+<tr><td class="n">2-2</td><td>어제 싼 배낭이 다음 날에도 그대로</td><td class="ok">만들어짐</td></tr>
+<tr><td class="n">2-3</td><td>탈것 하나 고르기</td><td class="open">고르기는 되지만 현장에 반영 안 됨</td></tr>
+<tr><td class="n">2-4</td><td>무게, 탈것 짐칸, 연료를 칸으로 챙기기</td><td class="no">제안만 했고 답을 못 받음</td></tr>
+<tr><td class="n">2-5</td><td>배낭 칸 수를 2칸에서 시작해 늘리기</td><td class="no">제안만 했고 답을 못 받음</td></tr>
+<tr><td class="n">2-6</td><td>새 무기는 어디서 사나: 지금은 현장의 강화 판(TAB)에서 사고 상자로 배달됨</td><td class="no">방에서 주문하는 방식으로 옮길지 미정</td></tr>
+</table></div>
+<div class="q"><b>2-4</b> 짐 싸기에 고민거리를 넣을까요? 지금은 가진 것 중 아무거나 4개라, 무기가 4개 이하인 초반에는 고를 것이 없습니다.</div>
+<div class="q"><b>2-6</b> 무기와 탈것을 방에서만 사게 할까요(무전기로 주문, 다음 날 아침 도착), 지금처럼 현장에서도 사게 둘까요?</div>
+
+<h2>3. 문</h2>
+<img src="03_door.png" alt="철문">
+<p>문을 누르고 한 번 더 누르면 나갑니다. 배낭이 비어 있으면 못 나갑니다. 지금은 화면이 닫혔다 열리며 섬의 수거함 앞에 섭니다.</p>
+<div class="tw"><table>
+<tr><th>번호</th><th>내용</th><th>상태</th></tr>
+<tr><td class="n">3-1</td><td>빈 배낭이면 거절, 하루에 한 번만 나감</td><td class="ok">만들어짐</td></tr>
+<tr><td class="n">3-2</td><td>나가는 연출</td><td class="no">나중에 넣기로 함. 설정이 필요</td></tr>
+<tr><td class="n">3-3</td><td>숙소가 섬의 어디에 있나. 현장에서 숙소 건물이 보이나.</td><td class="no">미정. 지금은 수거함 앞에 나타남</td></tr>
+<tr><td class="n">3-4</td><td>밤에 나가는 날(특별한 일이 있을 때)</td><td class="open">넣기로 함, 어떤 날인지 미정</td></tr>
+</table></div>
+<div class="q"><b>3-2 · 3-3</b> 숙소는 섬 한가운데 수거함 옆에 실제로 서 있는 컨테이너인가요? 그렇다면 문을 열고 걸어 나가는 연출이 되고, 섬을 다 태우려면 마지막에 숙소 둘레도 태우게 됩니다. 아니면 숙소는 다른 곳(배 위, 옆 섬)이고 헬기나 보트로 실려 오나요?</div>
+
+<h2>4. 낮 10분</h2>
+<img src="04_field.png" alt="현장">
+<p>화면 위에 며칠째인지와 남은 낮이 보입니다. 아래 도구 칸에는 배낭에 넣은 무기만 넣은 순서대로 있습니다. 태우고, 재를 줍고, 수거함에 붓고, TAB 강화 판에서 강화하는 것은 v0.11 그대로입니다.</p>
+<img src="05_pause.png" alt="일찍 돌아가기">
+<p>ESC 메뉴의 "숙소로 돌아가기"로 일찍 돌아갈 수 있습니다.</p>
+<div class="tw"><table>
+<tr><th>번호</th><th>내용</th><th>상태</th></tr>
+<tr><td class="n">4-1</td><td>낮 10분, 강화 판을 열면 시간이 멈춤, 끝나면 방으로</td><td class="ok">만들어짐</td></tr>
+<tr><td class="n">4-2</td><td>배낭의 무기만 1~4번으로 사용</td><td class="ok">만들어짐</td></tr>
+<tr><td class="n">4-3</td><td>해가 지는 모습. 지금은 10분 내내 한낮이고 갑자기 끝남.</td><td class="no">없음</td></tr>
+<tr><td class="n">4-4</td><td>낮이 끝날 때의 신호(무전, 사이렌, 경고)</td><td class="no">마지막 1분에 글자색만 바뀜</td></tr>
+<tr><td class="n">4-5</td><td>현장 강화는 불·재·나르기만, 무기 강화는 방에서</td><td class="open">정해짐, 아직 안 나눔. 지금은 전부 현장에서 됨</td></tr>
+<tr><td class="n">4-6</td><td>날씨(비, 강풍, 안개, 가뭄)와 대항 수단</td><td class="open">넣기로 함, 안 만듦</td></tr>
+<tr><td class="n">4-7</td><td>섬에 남은 것들(주유소, 감시탑, 제재소, 송전선, 화약 창고): 태우면 터지거나 재가 많이 나오거나 특별한 일</td><td class="open">넣기로 함, 안 만듦</td></tr>
+<tr><td class="n">4-8</td><td>불 끄러 오는 사람들: 여러 종류, 무기가 세면 맞설 수 있음</td><td class="no">종류와 맞서는 방법 미정</td></tr>
+<tr><td class="n">4-9</td><td>화면 속 "누군가 보고 있다"는 느낌(카메라 드론, 진행자 무전)</td><td class="no">없음</td></tr>
+<tr><td class="n">4-10</td><td>낮이 끝났을 때 타고 있던 불. 지금은 방에 있는 동안 섬이 멈춤.</td><td class="no">미정</td></tr>
+</table></div>
+<div class="q"><b>4-8</b> 불 끄러 오는 것으로 무엇을 넣을까요? 제안: ① 방화선(밤사이 나무를 베어 낸 띠, 불이 못 넘어감. 화염방사기 이상이면 건너편까지 닿음) ② 소방 헬기(물을 뿌려 젖은 띠를 만듦. 기름 무기는 젖은 숲도 태움) ③ 살수차나 소방 호스 기지(둘레가 젖어 있음. 폭탄류로 부숨). 사람은 다치지 않게 장비만 상대합니다.</div>
+<div class="q"><b>4-10</b> 방에서 자는 동안 불이 계속 번지게 할까요? 번지게 하면 "해 질 녘에 크게 붙여 놓고 돌아가기"가 전략이 되고, 아침에 결과를 보는 재미가 생깁니다. 대신 계산이 무겁고 밸런스가 어려워집니다.</div>
+
+<h2>5. 방의 저녁</h2>
+<img src="06_evening.png" alt="방의 저녁">
+<p>낮이 끝나면 저녁의 방입니다. 창밖이 붉고, 문은 다시 열리지 않습니다.</p>
+<img src="07_bed.png" alt="간이침대">
+<p>침대를 누르고 한 번 더 누르면 다음 날 아침입니다.</p>
+<div class="tw"><table>
+<tr><th>번호</th><th>내용</th><th>상태</th></tr>
+<tr><td class="n">5-1</td><td>저녁의 방, 침대로 다음 날</td><td class="ok">만들어짐</td></tr>
+<tr><td class="n">5-2</td><td>작업대: 무기 강화와 개조</td><td class="open">다가가기만 됨. 현장의 작업대(U)를 옮겨 올 예정</td></tr>
+<tr><td class="n">5-3</td><td>무기 개조: 숙련이 오르면 성격이 다른 둘 중 하나를 고름</td><td class="no">제안만 했고 답을 못 받음</td></tr>
+<tr><td class="n">5-4</td><td>오늘의 결과를 보는 순간(오늘 태운 양, 번 재)</td><td class="no">없음</td></tr>
+<tr><td class="n">5-5</td><td>저녁에만 할 수 있는 일. 지금은 저녁에 할 일이 침대뿐임.</td><td class="no">비어 있음</td></tr>
+</table></div>
+<div class="q"><b>5-5</b> 이 칸이 가장 큽니다. 저녁의 방에서 무엇을 하게 될까요? 지금까지 나온 재료: 작업대에서 무기 손보기, TV로 오늘의 방송 보기, 지도에 내일 갈 곳 표시하기, 내일 날씨 보고 배낭 다시 싸기. 이 중에서 뼈대로 삼을 것이나 새로 떠오르는 것을 알려 주세요.</div>
+
+<h2>6. 정산</h2>
+<img src="08_settle.png" alt="정산 화면">
+<p>10일째 밤에 침대를 누르면 판이 끝납니다. 태운 비율만큼 상금을 받고, 날이 남았는데 전부 태우면 남은 날마다 10%를 더 받습니다.</p>
+<div class="tw"><table>
+<tr><th>번호</th><th>내용</th><th>상태</th></tr>
+<tr><td class="n">6-1</td><td>태운 만큼 상금, 모은 상금 저장, 새 판 시작</td><td class="ok">만들어짐</td></tr>
+<tr><td class="n">6-2</td><td>정산 장면의 연출. 지금은 검은 화면에 글자.</td><td class="no">없음</td></tr>
+<tr><td class="n">6-3</td><td>전부 태웠을 때의 끝(게임을 깸). 지금은 v0.11의 끝 장면(배, 체포 뉴스)이 그대로 나옴.</td><td class="no">새 설정에 맞는 끝이 없음</td></tr>
+<tr><td class="n">6-4</td><td>전부 못 태운 판의 끝. "못 나간다"를 어떻게 보여 주나.</td><td class="no">없음</td></tr>
+<tr><td class="n">6-5</td><td>깬 뒤 다른 규칙으로 다시 하기</td><td class="open">하기로 함, 규칙 목록은 제안만</td></tr>
+</table></div>
+<div class="q"><b>6-3 · 6-4</b> 판이 끝나는 장면은 어떤 모습일까요? 태운 만큼 받는 것이면 못 다 태운 판에도 돈은 받는데, 주인공은 섬을 나가나요, 남나요? "다음 판은 같은 사람인가, 다음 참가자인가"와 이어집니다.</div>
+
+<h2>7. 상금으로 사기</h2>
+<img src="10_back.png" alt="방의 뒤쪽">
+<p>방의 뒤쪽 절반은 상금으로 들일 장비 자리로 비워 두었습니다.</p>
+<div class="tw"><table>
+<tr><th>번호</th><th>내용</th><th>상태</th></tr>
+<tr><td class="n">7-1</td><td>상금이 쌓이고 새 판에도 남음</td><td class="ok">만들어짐</td></tr>
+<tr><td class="n">7-2</td><td>상금으로 사는 화면과 물건</td><td class="no">없음. 살 것이 아직 하나도 없음</td></tr>
+<tr><td class="n">7-3</td><td>어디서 사나(방의 어떤 물건)</td><td class="no">미정</td></tr>
+</table></div>
+<div class="q"><b>7-2</b> 상금으로 무엇을 살까요? 제안한 것: 방 설비(기상 수신기, 풍향계, 무전 도청기), 시작 조건(라이터로 시작, 배낭 한 칸 더, 시작 재), 새로 열리는 것(깜짝 상자 종류, 새 규칙). 세지는 것을 넣을지, 얼마나 넣을지가 한 판의 난이도를 정합니다.</div>
+<div class="q"><b>7-3</b> 사는 곳은 어디일까요? 제안: 뒤쪽 벽의 카탈로그 책자나 무전기. 주문하면 다음 판 시작 때 방에 놓여 있습니다.</div>
+
+<h2>밸런스 조정판</h2>
+<img src="09_panel.png" alt="조정판">
+<p>F9로 엽니다. 낮의 길이, 한 판의 날 수, 재 값 배수, 강화·상점 값 배수, 상금을 바로 바꿀 수 있고, 지금 속도면 며칠째에 끝나는지 보여 줍니다. 정식 빌드에서는 숨깁니다.</p>
+
+<h2>멀티</h2>
+<div class="tw"><table>
+<tr><th>번호</th><th>내용</th><th>상태</th></tr>
+<tr><td class="n">8-1</td><td>한 방에 함께 있음, 재는 공용</td><td class="open">정해짐, 안 만듦. 하루 구조는 지금 혼자 하기에서만 됨</td></tr>
+<tr><td class="n">8-2</td><td>멀티 전용 저장, 함께한 사람이 모두 모여야 시작</td><td class="open">정해짐, 안 만듦</td></tr>
+<tr><td class="n">8-3</td><td>저장 사본을 모두가 가질지(방장이 바뀌어도 이어 하기)</td><td class="no">답을 기다리는 중</td></tr>
+<tr><td class="n">8-4</td><td>침대와 무기함은 사람마다 하나씩인지, 누가 문을 열면 다 같이 나가는지</td><td class="no">미정</td></tr>
+</table></div>
+
+<h2>가장 먼저 채우면 좋은 것</h2>
+<ol>
+<li><b>5-5 저녁에 할 일.</b> 지금은 방에 돌아와도 침대밖에 없어서, 방이 있는 이유가 약합니다.</li>
+<li><b>7-2 상금으로 사는 것.</b> 판을 다시 할 이유가 여기서 나옵니다.</li>
+<li><b>3-3 숙소가 어디에 있나.</b> 나가는 연출, 끝 장면, 불 끄러 오는 사람들이 모두 이 답에 달려 있습니다.</li>
+<li><b>6-3 · 6-4 판이 끝나는 장면.</b></li>
+<li><b>4-8 불 끄러 오는 사람들.</b></li>
+</ol>
+</main>
+</body>
+</html>
