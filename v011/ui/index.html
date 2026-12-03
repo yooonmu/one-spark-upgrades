@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>불씨 하나 · 화면 시안</title>
+<style>
+:root{--bg:#15130f;--panel:#1e1b16;--line:#35302a;--text:#ece6da;--dim:#a79f90;--ok:#8fbf6a;--open:#d9b04a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 80px}
+h1{font-size:26px;margin:0 0 8px}
+h2{font-size:21px;margin:56px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
+p{margin:8px 0}
+.lead{color:var(--dim)}
+img,svg{display:block;width:100%;height:auto;margin:14px 0 8px}
+.cap{color:var(--dim);font-size:14px;margin:0 0 10px}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-top:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;white-space:nowrap}
+td.n{white-space:nowrap}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+svg text{font-family:"Pretendard","Malgun Gothic",sans-serif}
+</style>
+</head>
+<body>
+<main>
+<h1>불씨 하나 · 화면 시안</h1>
+<p class="lead">하루 방식에 맞춰 현장과 방의 화면을 어떻게 바꿀지 그린 시안입니다. 아직 게임에 넣지 않았습니다. 배경은 자리만 보여 주는 그림이고, 글자와 칸의 배치를 봐 주세요.</p>
+
+<h2>지금 화면의 문제</h2>
+<img src="../flow/04_field.png" alt="지금의 현장 화면">
+<div class="tw"><table>
+<tr><th>번호</th><th>문제</th></tr>
+<tr><td class="n">1</td><td>며칠째인지와 남은 낮이 글자 한 줄로 떠 있어 눈에 안 들어온다. 이 방식에서 가장 중요한 정보다.</td></tr>
+<tr><td class="n">2</td><td>위쪽 띠가 "행성 0.00%"와 남은 나무 수를 보여 준다. 10일 안에 전부 태우는 것이 목표인데, 내가 앞서 있는지 뒤처졌는지는 알 수 없다.</td></tr>
+<tr><td class="n">3</td><td>도구 칸이 가진 것만큼만 생긴다. 배낭이 4칸이라는 것과 빈칸이 보이지 않는다.</td></tr>
+<tr><td class="n">4</td><td>오른쪽의 "낮" 표시는 뜻이 없어졌다.</td></tr>
+<tr><td class="n">5</td><td>왼쪽 조작 안내 다섯 줄이 10일 내내 떠 있다.</td></tr>
+<tr><td class="n">6</td><td>낮이 끝날 때 아무 예고 없이 화면이 닫힌다. 하루를 마친 결과도 볼 곳이 없다.</td></tr>
+</table></div>
+
+<h2>1. 현장 화면</h2>
+<svg viewBox="0 0 1600 900" role="img" aria-label="현장 화면 시안">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c7a4a"/><stop offset="0.55" stop-color="#3f5a34"/><stop offset="0.56" stop-color="#5a4a36"/><stop offset="1" stop-color="#3a2f24"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g fill="#2e2a24" opacity="0.55"><rect x="120" y="0" width="46" height="560"/><rect x="420" y="0" width="34" height="520"/><rect x="760" y="0" width="30" height="500"/><rect x="1080" y="0" width="38" height="530"/><rect x="1380" y="0" width="50" height="570"/></g>
+<circle cx="800" cy="450" r="3" fill="#ece6da" opacity="0.8"/>
+
+<!-- 위 가운데: 하루 띠 -->
+<g>
+<rect x="520" y="20" width="560" height="92" fill="#191b1b" opacity="0.92"/>
+<text x="540" y="54" font-size="24" font-weight="700" fill="#ece6da">3일째</text>
+<g>
+<rect x="622" y="38" width="16" height="18" fill="#8a8377"/><rect x="644" y="38" width="16" height="18" fill="#8a8377"/><rect x="666" y="38" width="16" height="18" fill="#ece6da"/>
+<g fill="none" stroke="#5c625f" stroke-width="1.5"><rect x="688.75" y="38.75" width="14.5" height="16.5"/><rect x="710.75" y="38.75" width="14.5" height="16.5"/><rect x="732.75" y="38.75" width="14.5" height="16.5"/><rect x="754.75" y="38.75" width="14.5" height="16.5"/><rect x="776.75" y="38.75" width="14.5" height="16.5"/><rect x="798.75" y="38.75" width="14.5" height="16.5"/><rect x="820.75" y="38.75" width="14.5" height="16.5"/></g>
+</g>
+<text x="1060" y="56" font-size="30" font-weight="700" fill="#ece6da" text-anchor="end">6:42</text>
+<text x="962" y="54" font-size="15" fill="#a79f90" text-anchor="end">남은 낮</text>
+<!-- 섬 진행 -->
+<rect x="540" y="76" width="520" height="8" fill="#33393a"/>
+<rect x="540" y="76" width="118" height="8" fill="#e2672a"/>
+<rect x="694" y="70" width="2" height="20" fill="#ece6da"/>
+<text x="540" y="104" font-size="14" fill="#ece6da">섬 22.7%</text>
+<text x="695" y="104" font-size="14" fill="#a79f90" text-anchor="middle">오늘까지 30%</text>
+</g>
+
+<!-- 위 왼쪽: 재 -->
+<rect x="24" y="20" width="150" height="66" fill="#191b1b" opacity="0.92"/>
+<text x="42" y="44" font-size="14" fill="#a79f90">재</text><text x="42" y="74" font-size="28" font-weight="700" fill="#ece6da">1,284</text>
+
+<!-- 위 오른쪽: 지도 + 날씨 -->
+<rect x="1346" y="20" width="230" height="230" fill="#191b1b" opacity="0.92"/>
+<rect x="1358" y="52" width="206" height="186" fill="#3c5a30"/><path d="M1358,150 q60,-50 110,-10 q50,30 96,-30 v128 h-206z" fill="#22201c"/>
+<text x="1360" y="42" font-size="14" fill="#a79f90">지도</text><text x="1562" y="42" font-size="14" fill="#a79f90" text-anchor="end">M</text>
+<rect x="1346" y="260" width="230" height="40" fill="#191b1b" opacity="0.92"/>
+<text x="1360" y="286" font-size="16" fill="#ece6da">맑음 · 서풍 약함</text>
+
+<!-- 아래 왼쪽: 무기 + 배낭 4칸 -->
+<rect x="24" y="668" width="372" height="124" fill="#191b1b" opacity="0.92"/>
+<text x="42" y="700" font-size="20" font-weight="700" fill="#ece6da">가스 토치</text><text x="150" y="700" font-size="14" fill="#a79f90">Lv 2 · 레벨업까지 212그루</text>
+<text x="42" y="752" font-size="44" font-weight="700" fill="#ece6da">18</text><text x="100" y="752" font-size="18" fill="#a79f90">초 / 30초</text>
+<rect x="42" y="768" width="336" height="6" fill="#33393a"/><rect x="42" y="768" width="200" height="6" fill="#ece6da"/>
+<g font-size="20" font-weight="700">
+<rect x="24" y="806" width="88" height="70" fill="#191b1b" stroke="#ece6da" stroke-width="2"/><text x="36" y="830" fill="#ece6da">1</text><text x="68" y="862" font-size="13" font-weight="400" fill="#ece6da" text-anchor="middle">가스 토치</text>
+<rect x="120" y="806" width="88" height="70" fill="#191b1b" opacity="0.92"/><text x="132" y="830" fill="#a79f90">2</text><text x="164" y="862" font-size="13" font-weight="400" fill="#a79f90" text-anchor="middle">성냥</text>
+<rect x="216" y="806" width="88" height="70" fill="#191b1b" opacity="0.92"/><text x="228" y="830" fill="#a79f90">3</text><text x="260" y="862" font-size="13" font-weight="400" fill="#a79f90" text-anchor="middle">연료 드럼</text>
+<rect x="312.75" y="806.75" width="86.5" height="68.5" fill="none" stroke="#5c625f" stroke-width="1.5" stroke-dasharray="5 5"/><text x="324" y="830" fill="#5c625f">4</text>
+</g>
+
+<!-- 아래 가운데: 자루 -->
+<rect x="610" y="806" width="380" height="70" fill="#191b1b" opacity="0.92"/>
+<text x="628" y="836" font-size="18" font-weight="700" fill="#ece6da">재 자루</text><text x="972" y="836" font-size="18" fill="#ece6da" text-anchor="end">7 / 10</text>
+<rect x="628" y="852" width="344" height="6" fill="#33393a"/><rect x="628" y="852" width="240" height="6" fill="#ece6da"/>
+
+<!-- 아래 오른쪽: 강화 -->
+<rect x="1226" y="760" width="350" height="116" fill="#191b1b" opacity="0.92"/>
+<text x="1244" y="790" font-size="14" fill="#a79f90">TAB · 다음에 살 것</text>
+<text x="1244" y="820" font-size="16" fill="#ece6da">자루 II</text><text x="1558" y="820" font-size="16" fill="#ece6da" text-anchor="end">재 8</text>
+<text x="1244" y="848" font-size="16" fill="#ece6da">빨리 타기 II</text><text x="1558" y="848" font-size="16" fill="#ece6da" text-anchor="end">재 9</text>
+</svg>
+<p class="cap">위 가운데 띠 하나에 며칠째(칸 10개), 남은 낮, 섬을 태운 비율과 "오늘까지" 선이 모여 있다. 도구 칸은 늘 4칸이고 빈칸은 점선이다.</p>
+<div class="tw"><table>
+<tr><th>자리</th><th>지금</th><th>바뀐 뒤</th></tr>
+<tr><td class="n">위 가운데</td><td>"행성 %"와 남은 나무 수, 그 아래 떠 있는 시계 글자</td><td>하루 띠: 며칠째 칸 10개, 남은 낮, 섬 %, "오늘까지" 선</td></tr>
+<tr><td class="n">"오늘까지" 선</td><td>없음</td><td>10일에 고르게 나눈 목표. 3일째면 30%. 주황 막대가 선에 못 미치면 뒤처진 것</td></tr>
+<tr><td class="n">아래 왼쪽</td><td>가진 계열만큼의 칸</td><td>배낭 4칸 고정, 무기 이름이 칸에 적힘, 빈칸은 점선</td></tr>
+<tr><td class="n">위 오른쪽</td><td>"낮"</td><td>오늘의 날씨 (날씨를 넣기 전까지는 감춤)</td></tr>
+<tr><td class="n">왼쪽 조작 안내</td><td>늘 다섯 줄</td><td>첫날에만 보이고 2일째부터 감춤</td></tr>
+<tr><td class="n">색</td><td>금색 테두리, 주황 강조</td><td>강조색은 섬 막대와 경고에만. 나머지는 흰 글자와 회색</td></tr>
+</table></div>
+
+<h2>2. 낮이 시작될 때와 끝날 때</h2>
+<svg viewBox="0 0 1600 420" role="img" aria-label="하루의 시작과 끝">
+<rect width="1600" height="420" fill="#3a4a30"/>
+<rect x="0" y="0" width="790" height="420" fill="#2f3d29"/>
+<text x="24" y="36" font-size="15" fill="#a79f90">문을 나선 직후 3초</text>
+<text x="395" y="190" font-size="46" font-weight="700" fill="#ece6da" text-anchor="middle">3일째</text>
+<text x="395" y="232" font-size="20" fill="#ece6da" text-anchor="middle">맑음 · 서풍 약함</text>
+<text x="395" y="266" font-size="18" fill="#a79f90" text-anchor="middle">오늘까지 섬의 30%</text>
+<rect x="810" y="0" width="790" height="420" fill="#4a3324"/>
+<text x="834" y="36" font-size="15" fill="#a79f90">마지막 1분</text>
+<rect x="1010" y="20" width="390" height="92" fill="#191b1b" opacity="0.92"/>
+<text x="1030" y="54" font-size="24" font-weight="700" fill="#ece6da">3일째</text>
+<text x="1380" y="58" font-size="30" font-weight="700" fill="#e2672a" text-anchor="end">0:48</text>
+<rect x="1030" y="76" width="350" height="8" fill="#33393a"/><rect x="1030" y="76" width="96" height="8" fill="#e2672a"/>
+<text x="1205" y="250" font-size="22" fill="#ece6da" text-anchor="middle">곧 해가 진다. 낮이 끝나면 숙소로 돌아간다.</text>
+<text x="1205" y="284" font-size="16" fill="#a79f90" text-anchor="middle">자루에 든 재는 그대로 가져간다</text>
+</svg>
+<p class="cap">왼쪽: 나서자마자 며칠째인지, 날씨, 오늘의 목표를 한 번 보여 주고 사라진다. 오른쪽: 마지막 1분에 시계가 주황으로 바뀌고 한 줄 예고가 뜬다. 하늘도 이때 붉어지게 한다.</p>
+
+<h2>3. 하루의 결과 (저녁의 방에 들어설 때)</h2>
+<svg viewBox="0 0 1600 520" role="img" aria-label="하루의 결과">
+<rect width="1600" height="520" fill="#1a1d1b"/>
+<rect x="0" y="0" width="1600" height="520" fill="#2a2420" opacity="0.6"/>
+<rect x="520" y="60" width="560" height="400" fill="#191b1b" opacity="0.96"/>
+<text x="552" y="112" font-size="30" font-weight="700" fill="#ece6da">3일째가 끝났다</text>
+<g font-size="20" fill="#ece6da">
+<text x="552" y="170">태운 나무</text><text x="1048" y="170" text-anchor="end">24,310그루</text>
+<text x="552" y="210">모은 재</text><text x="1048" y="210" text-anchor="end">3,902</text>
+<text x="552" y="250">섬</text><text x="1048" y="250" text-anchor="end">14.2% → 22.7%</text>
+</g>
+<rect x="552" y="282" width="496" height="8" fill="#33393a"/><rect x="552" y="282" width="113" height="8" fill="#e2672a"/><rect x="700" y="276" width="2" height="20" fill="#ece6da"/>
+<text x="552" y="330" font-size="17" fill="#a79f90">오늘까지의 목표 30%에 7.3% 모자란다.</text>
+<text x="552" y="360" font-size="17" fill="#a79f90">이 속도면 13일째에 끝난다.</text>
+<text x="552" y="420" font-size="15" fill="#a79f90">아무 키나 누르면 닫힌다</text>
+</svg>
+<p class="cap">방에 들어서면 한 번 뜨고, 닫으면 걸어 다닌다. 나중에 TV가 생기면 이 내용을 TV 화면으로 옮길 수 있다.</p>
+
+<h2>4. 방 화면</h2>
+<svg viewBox="0 0 1600 620" role="img" aria-label="방 화면 시안">
+<rect width="1600" height="620" fill="#23302a"/>
+<g fill="#1b2420"><rect x="0" y="0" width="1600" height="90"/><rect x="0" y="470" width="1600" height="150" fill="#3a2a22"/></g>
+<g stroke="#18201c" stroke-width="10" opacity="0.6"><path d="M200,90 v380 M400,90 v380 M600,90 v380 M800,90 v380 M1000,90 v380 M1200,90 v380 M1400,90 v380"/></g>
+<rect x="640" y="170" width="250" height="180" fill="#8f9a94"/><rect x="1150" y="140" width="210" height="330" fill="#3f4a50"/>
+<circle cx="800" cy="310" r="3" fill="#ece6da" opacity="0.8"/>
+<rect x="1196" y="326" width="118" height="38" fill="#111312" opacity="0.9"/><text x="1255" y="351" font-size="18" fill="#ece6da" text-anchor="middle">문 · 나가기</text>
+<!-- 위 왼쪽 -->
+<text x="28" y="44" font-size="22" font-weight="700" fill="#ece6da">3일째 아침</text>
+<text x="28" y="72" font-size="16" fill="#a79f90">섬 14.2% · 오늘까지 30%</text>
+<!-- 위 오른쪽 -->
+<text x="1572" y="44" font-size="16" fill="#a79f90" text-anchor="end">재 1,284</text>
+<text x="1572" y="72" font-size="16" fill="#a79f90" text-anchor="end">모은 상금 430</text>
+<!-- 아래 -->
+<text x="28" y="592" font-size="15" fill="#a79f90">배낭   1 가스 토치   2 성냥   3 연료 드럼   4 비어 있음   ·   걸어서</text>
+<text x="1572" y="592" font-size="15" fill="#a79f90" text-anchor="end">E 누르기 · ESC 메뉴</text>
+</svg>
+<p class="cap">방은 거의 비워 둔다. 구석에 며칠째인지, 재와 상금, 지금 싼 배낭만 작은 글씨로 둔다. 물건을 바라보면 이름과 함께 누르면 무슨 일이 생기는지가 뜬다("문 · 나가기", "침대 · 자기").</p>
+<div class="tw"><table>
+<tr><th>자리</th><th>지금</th><th>바뀐 뒤</th></tr>
+<tr><td class="n">위 왼쪽</td><td>없음 (달력을 봐야 앎)</td><td>며칠째 아침인지 저녁인지, 섬 %와 오늘의 목표</td></tr>
+<tr><td class="n">위 오른쪽</td><td>없음</td><td>가진 재와 모은 상금</td></tr>
+<tr><td class="n">아래 왼쪽</td><td>없음 (무기함을 열어 봐야 앎)</td><td>지금 싼 배낭과 탈것 한 줄</td></tr>
+<tr><td class="n">바라본 물건</td><td>이름만 ("문")</td><td>이름과 하는 일 ("문 · 나가기"). 누르고 한 번 더 누르는 대신 한 번에 됨. 침대만 다시 묻는다</td></tr>
+<tr><td class="n">무기함 안</td><td>무기 위에 마우스를 올려야 이름이 뜸</td><td>칸마다 이름표가 늘 붙어 있음. 못 가진 무기 자리는 이름만 흐리게</td></tr>
+</table></div>
+
+<h2>5. 그 밖에 손볼 것</h2>
+<ul>
+<li>"행성"이라는 말을 "섬"으로 바꾼다.</li>
+<li>일시정지 메뉴의 "숙소로 돌아가기"는 실수로 누르지 않게 한 번 더 묻는다("남은 낮 6분을 버리고 돌아간다").</li>
+<li>정산 화면을 3번의 하루 결과와 같은 모양으로 맞춘다: 10일 동안의 막대 10개, 태운 비율, 상금.</li>
+<li>강화 판(TAB)과 지도(M)는 이번에 손대지 않는다. 강화를 현장과 방으로 나눌 때 함께 고친다.</li>
+</ul>
+
+<h2>정해 주실 것</h2>
+<ol>
+<li>위 가운데의 <b>하루 띠</b>와 <b>"오늘까지" 선</b>이 괜찮은가요? 선이 재촉하는 느낌이라 싫으시면 빼고 섬 %만 둘 수 있습니다.</li>
+<li>강조색을 줄이고 <b>흰 글자와 회색 위주</b>로 가는 방향이 맞나요? 지금의 금색 테두리를 유지하길 원하시면 그대로 둡니다.</li>
+<li>방에서 물건을 <b>한 번 눌러 바로</b> 하게 바꿔도 될까요(침대만 다시 물음)?</li>
+<li>방송이라는 설정을 화면에 드러낼까요? 예를 들어 구석의 작은 "촬영 중" 표시나 시청 인원. 이번 시안에는 넣지 않았습니다.</li>
+</ol>
+</main>
+</body>
+</html>
