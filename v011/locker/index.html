@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>불씨 하나 · 사물함 변경</title>
+<style>
+:root{--bg:#15130f;--panel:#1e1b16;--line:#35302a;--text:#ece6da;--dim:#a79f90;--open:#d9b04a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 80px}
+h1{font-size:26px;margin:0 0 8px}
+h2{font-size:21px;margin:52px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
+p{margin:8px 0}
+.lead{color:var(--dim)}
+img{display:block;width:100%;height:auto;margin:14px 0 6px}
+.cap{color:var(--dim);font-size:14px;margin:0 0 10px}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-top:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;white-space:nowrap}
+ul{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+.q{background:var(--panel);padding:12px 18px;margin:10px 0}
+.q b{color:var(--open)}
+</style>
+</head>
+<body>
+<main>
+<h1>불씨 하나 · 사물함 변경</h1>
+<p class="lead">"윗칸 물건(특히 성냥)이 잘 안 보인다", "챙겨 가는 것이 눈에 와닿지 않으니 맨 아래에 가방을 보여 달라"는 두 가지를 고친 결과입니다. 모두 내보낸 실행 파일에서 찍은 실제 화면입니다.</p>
+
+<h2>바꾸기 전</h2>
+<img src="before_packed.png" alt="바꾸기 전 사물함">
+<p class="cap">윗칸이 눈높이보다 높아 밑에서 올려다보게 된다. 성냥은 낱개 한 개비라 선반에 누우면 거의 안 보인다(아래 3번 칸에 놓인 것이 성냥이다). 배낭은 번호가 적힌 판일 뿐 가방으로 보이지 않는다.</p>
+
+<h2>바꾼 뒤 1. 선반</h2>
+<img src="after_shelf.png" alt="바꾼 뒤 선반">
+<p class="cap">무기를 하나도 넣지 않은 상태. 윗칸 왼쪽부터 성냥, 라이터, 가스 토치, 드립 토치, 화염방사기.</p>
+<div class="tw"><table>
+<tr><th>무엇</th><th>전</th><th>뒤</th></tr>
+<tr><td>선반 높이</td><td>윗칸이 눈높이 위</td><td>두 칸 모두 눈높이 아래로 내림</td></tr>
+<tr><td>사물함 안의 빛</td><td>방의 등이 닿지 않아 어두움</td><td>안을 비추는 약한 빛 하나</td></tr>
+<tr><td>성냥</td><td>누운 성냥 한 개비</td><td>성냥갑, 넓은 면이 앞을 보게 세움</td></tr>
+<tr><td>이름</td><td>마우스를 올려야 뜸</td><td>선반 앞턱에 늘 적혀 있음. 아직 없는 무기는 흐린 글씨</td></tr>
+<tr><td>보는 자리</td><td>가까이</td><td>한 걸음 물러서서 가방까지 한 화면에</td></tr>
+</table></div>
+
+<h2>바꾼 뒤 2. 가방</h2>
+<img src="after_packed.png" alt="바꾼 뒤 가방">
+<p class="cap">가스 토치, 라이터, 성냥을 차례로 넣고 탈것으로 산악자전거를 고른 상태. 넣은 순서가 1, 2, 3번이다.</p>
+<ul>
+<li>맨 아래 칸에 입을 벌린 캔버스 가방을 놓았다. 칸이 넷이고 앞면에 1~4 번호가 꿰매져 있다.</li>
+<li>무기를 누르면 선반에서 가방 칸으로 옮겨 가 꽂히고, 다시 누르면 선반의 제자리로 돌아간다.</li>
+<li>총처럼 긴 것은 세워서 꽂히게 했다.</li>
+<li>고른 탈것 이름표는 가방 왼쪽에 놓인다.</li>
+</ul>
+
+<h2>확인한 것과 못 한 것</h2>
+<ul>
+<li>내보낸 실행 파일의 방 자동 점검 통과: 물건 고르기, 넣은 순서와 번호 일치, 나가기, 자기.</li>
+<li>총처럼 긴 무기가 가방에 세워진 모습은 캡처로 보지 못했다. 거꾸로 꽂히거나 삐져나오는 것이 있을 수 있다.</li>
+<li>가방에 꽂힌 물건이 선반에 있을 때보다 작아 보인다. 가방 벽에 아래쪽이 가려지기 때문이다.</li>
+</ul>
+
+<h2>정해 주실 것</h2>
+<div class="q"><b>1</b> 가방 모양: 지금은 네모반듯한 공구 가방입니다. 등에 메는 배낭 모양이 더 낫다면 바꾸겠습니다.</div>
+<div class="q"><b>2</b> 가방 속 물건 크기: 꽂힌 물건이 더 크게, 더 많이 밖으로 나오게 할까요?</div>
+<div class="q"><b>3</b> 선반 이름표: 늘 적혀 있는 것이 좋은가요, 지저분해 보이면 뺄까요?</div>
+</main>
+</body>
+</html>
