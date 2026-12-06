@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>불씨 하나 · 화면 다시 만들기</title>
+<style>
+:root{--bg:#15130f;--panel:#1e1b16;--line:#35302a;--text:#ece6da;--dim:#a79f90}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 90px}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:22px;margin:56px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+p{margin:8px 0}
+.lead{color:var(--dim)}
+img{display:block;width:100%;height:auto;margin:14px 0 4px}
+.cap{color:var(--dim);font-size:14px;margin:0 0 14px}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-top:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;white-space:nowrap}
+ul{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+code{background:var(--panel);padding:2px 6px}
+</style>
+</head>
+<body>
+<main>
+<h1>화면 다시 만들기</h1>
+<p class="lead">SCRAPSCRAP을 직접 띄워 제목, 저장 목록, 현장 화면, 설정 창을 하나씩 찍어 보고, 현장 화면과 단말기를 처음부터 다시 그렸습니다. <code>build\OneSparkRoom_p1\Play_camp.bat</code>으로 해 보실 수 있습니다.</p>
+
+<h2>현장 화면</h2>
+<img src="field.jpg" alt="현장 화면">
+<p class="cap">왼쪽 아래 도구 판, 오른쪽 아래 자루 판, 가운데 아래 공기통 칸, 위 가운데 다리 띠.</p>
+<img src="close.png" alt="가까이 본 판">
+<p class="cap">가까이 본 모습. 판은 바깥쪽이 들리게 살짝 기울어 있고, 글자와 그림에 가로 주사선이 걸린다.</p>
+<img src="last.jpg" alt="공기가 마지막 칸일 때">
+<p class="cap">공기가 마지막 한 칸이면 칸이 붉어진다.</p>
+<ul>
+<li>도구 판: 가방에 넣어 온 도구가 칸으로 놓이고 든 것은 미색 칸입니다. 오른쪽에 남은 양, 아래에 이름과 손에 익은 레벨이 있습니다.</li>
+<li>자루 판: 재, 전표, 부품, 설계도를 한곳에 모았습니다. 없는 것은 흐립니다. 자루가 차면 테두리가 붉게 깜박입니다.</li>
+<li>다리 띠: 다음 부표까지 놓인 만큼 실선이 됩니다.</li>
+</ul>
+
+<h2>단말기</h2>
+<img src="term.jpg" alt="단말기">
+<p class="cap">작업대 앞에 서면 낡은 모니터를 들여다본다. 품목은 고리 안의 그림이고, 옆 눈금이 단계다.</p>
+<img src="hover.jpg" alt="품목을 가리킨 모습">
+<p class="cap">글은 마우스를 올린 품목 하나에만 뜬다. 아래 띠에 이름, 달라지는 숫자, 값이 나온다.</p>
+<img src="tools.jpg" alt="도구 탭">
+<p class="cap">도구 탭. 앞 도구를 가져야 열리는 것은 그 아래에 줄로 이어진다. 아무것도 가리키지 않으면 아래 띠는 다리가 어디까지 갔는지 보여 준다.</p>
+
+<h2>참고한 것과 다르게 한 것</h2>
+<div class="tw"><table>
+<tr><th>가져온 방식</th><th>우리 것</th></tr>
+<tr><td>고정폭 굵은 글꼴 한 벌로 통일</td><td>IBM Plex Mono와 나눔고딕코딩(둘 다 자유 이용)</td></tr>
+<tr><td>어두운 판, 밝은 테두리, 이름표, 점선</td><td>이름표와 강조는 불씨색, 글과 테두리는 미색</td></tr>
+<tr><td>판을 살짝 기울이고 주사선을 건다</td><td>같은 방식을 새로 만들었습니다</td></tr>
+<tr><td>단말기는 고리 그림과 눈금, 글은 한 곳에만</td><td>품목과 그림은 우리 것, 아래 띠는 다리 진행으로 씁니다</td></tr>
+</table></div>
+<p>SCRAPSCRAP의 그림, 글꼴 파일, 이름은 쓰지 않았습니다.</p>
+
+<h2>아직 옛 모양인 것</h2>
+<ul>
+<li>현장의 "수거함 30m" 길잡이와 "1그루 타는 중" 글, 일시정지 메뉴, 조정판(F9), 방의 사물함 글은 그대로입니다.</li>
+<li>단말기는 화면 위에 덮어 그린 것이라, 작업대에 실제 모니터 모델이 놓여 있지는 않습니다.</li>
+</ul>
+</main>
+</body>
+</html>
