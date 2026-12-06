@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>불씨 하나 · 강화 다시 짜기</title>
+<style>
+:root{--bg:#15130f;--panel:#1e1b16;--line:#35302a;--text:#ece6da;--dim:#a79f90;--ok:#8fbf6a;--open:#d9b04a;--no:#d4735e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 90px}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:22px;margin:60px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 6px}
+p{margin:8px 0}
+.lead{color:var(--dim)}
+svg{display:block;width:100%;height:auto;margin:14px 0 6px;background:#0f0e0b}
+svg text{font-family:"Pretendard","Malgun Gothic",sans-serif}
+.cap{color:var(--dim);font-size:14px;margin:0 0 12px}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-top:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;white-space:nowrap}
+td.n{white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.box{background:var(--panel);padding:16px 20px;margin:14px 0}
+.q{background:var(--panel);padding:12px 18px;margin:10px 0}
+.q b{color:var(--open)}
+.you{color:var(--ok)}
+.no{color:var(--no)}
+</style>
+</head>
+<body>
+<main>
+<h1>강화 다시 짜기</h1>
+<p class="lead">"SCRAPSCRAP처럼 아예 바꾸자. 품목이 많지 않고, 해금되고, 직관적이게"라는 말씀대로 강화 품목과 값을 처음부터 다시 잡았습니다. 지금의 강화 판은 쓰지 않습니다.</p>
+
+<h2>지금과 무엇이 다른가</h2>
+<div class="tw"><table>
+<tr><th></th><th>지금</th><th>새로</th></tr>
+<tr><td class="n">품목</td><td>강화 판 123칸, 무기 16종, 무기마다 손에 익기 칸</td><td><b>14줄</b>, 도구 6종. 한 화면에 다 보입니다</td></tr>
+<tr><td class="n">값</td><td>3부터 수십만까지</td><td><b>1부터 40까지</b>의 작은 수</td></tr>
+<tr><td class="n">돈</td><td>재, 포인트</td><td>전표(벽돌을 넘기고 받음), 부품, 설계도</td></tr>
+<tr><td class="n">사는 곳</td><td>어디서나 TAB</td><td>숙소 작업대의 단말기</td></tr>
+<tr><td class="n">새 품목이 열리는 때</td><td>앞 칸을 사면</td><td>다리가 부표에 닿을 때, 설계도를 찾았을 때</td></tr>
+<tr><td class="n">소모품</td><td>성냥, 가스, 기름을 재로 삼</td><td>숙소에 들어가면 그냥 채워집니다</td></tr>
+</table></div>
+
+<h2>돈이 도는 길</h2>
+<svg viewBox="0 0 960 200" role="img" aria-label="돈이 도는 길">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#a79f90"/></marker></defs>
+<g font-size="15" fill="#ece6da" text-anchor="middle">
+<rect x="20" y="40" width="160" height="70" fill="#1e1b16"/><text x="100" y="70" font-weight="700">재 10</text><text x="100" y="94" font-size="13" fill="#a79f90">수거함에 붓는다</text>
+<rect x="250" y="40" width="160" height="70" fill="#1e1b16"/><text x="330" y="70" font-weight="700">벽돌 1</text><text x="330" y="94" font-size="13" fill="#a79f90">프레스가 찍는다</text>
+<rect x="480" y="40" width="160" height="70" fill="#1e1b16"/><text x="560" y="70" font-weight="700">벽돌 3 → 전표 1</text><text x="560" y="94" font-size="13" fill="#a79f90">다리에 놓일 때마다</text>
+<rect x="710" y="40" width="230" height="70" fill="#1e1b16"/><text x="825" y="70" font-weight="700">강화</text><text x="825" y="94" font-size="13" fill="#a79f90">작업대 단말기에서 산다</text>
+</g>
+<g stroke="#a79f90" stroke-width="2" fill="none"><path d="M182,75 h64" marker-end="url(#a)"/><path d="M412,75 h64" marker-end="url(#a)"/><path d="M642,75 h64" marker-end="url(#a)"/></g>
+<text x="20" y="160" font-size="14" fill="#a79f90">벽돌은 사라지지 않는다. 다리에 놓이면서 전표를 준다. 다리를 놓는 일과 강해지는 일이 같은 일이다.</text>
+<text x="20" y="184" font-size="14" fill="#a79f90">재 30이 전표 1장. 첫 전표까지 숙소와 숲을 세 번쯤 오간다.</text>
+</svg>
+<p><b>전표</b>는 숙소 단말기가 찍어 주는 지급 전표입니다. 회사 사람은 아무도 답하지 않지만, 벽돌이 다리에 놓일 때마다 자동으로 실적이 잡히고 그만큼 장비가 풀립니다. 매립지 설정에서 "회사가 시킨 일을 내가 계속하고 있다"는 것을 화면 한 귀퉁이에서 계속 보여 줍니다.</p>
+
+<h2>품목 전부</h2>
+<p>값은 전표입니다. 화살표 뒤가 단계별 값이고, 괄호는 사면 달라지는 것입니다.</p>
+
+<h3>몸</h3>
+<div class="tw"><table>
+<tr><th>품목</th><th>단계</th><th>값</th><th class="r">합</th></tr>
+<tr><td class="n">공기통</td><td>3칸에서 15칸까지 한 칸씩(12단계)</td><td>1, 1, 2, 2, 3, 4, 6, 8, 11, 15, 20, 27</td><td class="r">100</td></tr>
+<tr><td class="n">자루</td><td>10 → 20 → 40 → 80 → 160 → 320</td><td>1, 2, 4, 8, 15</td><td class="r">30</td></tr>
+<tr><td class="n">줍기</td><td>1.5m → 2.5m → 4m → 6m → 지나가면 다 딸려 온다</td><td>1, 3, 6, 12</td><td class="r">22</td></tr>
+<tr><td class="n">걸음</td><td>10%씩 네 번</td><td>2, 4, 8, 15</td><td class="r">29</td></tr>
+</table></div>
+
+<h3>불</h3>
+<div class="tw"><table>
+<tr><th>품목</th><th>단계</th><th>값</th><th class="r">합</th></tr>
+<tr><td class="n">화력</td><td>한 번의 열 100 → 150 → 250 → 400 → 700 → 1,600</td><td>1, 3, 6, 11, 17</td><td class="r">38</td></tr>
+<tr><td class="n">재</td><td>한 그루의 재 1 → 2 → 4 → 8 → 16</td><td>3, 7, 14, 25</td><td class="r">49</td></tr>
+<tr><td class="n">옮겨붙기</td><td>없음 → 가는 나무까지 → 보통 나무까지 → 굵은 나무까지 → 불똥이 튄다 → 끝없이</td><td>2, 4, 8, 14, 22</td><td class="r">50</td></tr>
+<tr><td class="n">빨리 타기</td><td>10초 → 7초 → 5초 → 3초</td><td>2, 5, 10</td><td class="r">17</td></tr>
+</table></div>
+<p class="cap">화력은 SCRAPSCRAP의 타격처럼 뒤 단계에 효과를 몰았습니다. 마지막 단계에서는 섬에서 가장 굵은 나무도 스치면 붙습니다.</p>
+
+<h3>도구</h3>
+<div class="tw"><table>
+<tr><th>품목</th><th>하는 일</th><th>열리는 때</th><th class="r">값</th></tr>
+<tr><td class="n">성냥</td><td>한 그루씩</td><td>처음부터(5개)</td><td class="r">-</td></tr>
+<tr><td class="n">라이터</td><td>성냥이 떨어지지 않는다</td><td>처음부터 살 수 있음</td><td class="r">2</td></tr>
+<tr><td class="n">가스 토치</td><td>누르고 걸으면 스친 나무가 붙는다</td><td>부표 1</td><td class="r">6</td></tr>
+<tr><td class="n">화염방사기</td><td>멀리까지 한 줄로</td><td>부표 2</td><td class="r">15</td></tr>
+<tr><td class="n">소이 폭탄</td><td>던진 자리 둘레를 한 번에</td><td>부표 2</td><td class="r">20</td></tr>
+<tr><td class="n">항공 살포</td><td>능선 하나를 통째로</td><td>부표 3</td><td class="r">40</td></tr>
+<tr><td class="n">연료통</td><td>한 번 나갈 때 들고 가는 연료</td><td>가스 토치와 함께</td><td class="r">2, 4, 8, 14</td></tr>
+</table></div>
+<p class="cap">성냥, 가스, 기름, 폭탄은 숙소에 들어가면 가득 채워집니다. 공기통과 같은 목줄입니다. 멀리 가려면 공기도 연료도 넉넉해야 합니다.</p>
+
+<h3>기계 (부품으로 삽니다)</h3>
+<div class="tw"><table>
+<tr><th>품목</th><th>하는 일</th><th>열리는 때</th><th class="r">부품</th></tr>
+<tr><td class="n">프레스</td><td>벽돌을 더 빨리 찍는다(3단계)</td><td>처음부터</td><td class="r">2, 2, 3</td></tr>
+<tr><td class="n">수거 드론</td><td>재를 수거함으로 나른다(1~4대). 4분마다 멈춰서 가서 다시 켜 줘야 한다</td><td>부표 1</td><td class="r">2, 2, 3, 3</td></tr>
+<tr><td class="n">드론 배터리</td><td>4분 → 8분 → 멈추지 않는다</td><td>부표 2</td><td class="r">3, 4</td></tr>
+<tr><td class="n">공기 보급소</td><td>섬에 세워 두는 공기통 충전대(1~3개). 그 둘레는 숙소처럼 공기가 찬다</td><td>부표 1</td><td class="r">3, 3, 4</td></tr>
+<tr><td class="n">탈것</td><td>산악자전거 → 사륜 오토바이</td><td>부표 1, 부표 2</td><td class="r">3, 5</td></tr>
+</table></div>
+<p class="cap">부품은 헛간의 공구함과 부표 보급 상자에서만 나옵니다. 지금 섬에 26개가 있고, 위 품목을 전부 사려면 42개가 듭니다. 섬에 헛간과 공구함을 더 놓아 45개쯤으로 맞춥니다.</p>
+
+<h2>새 품목이 열리는 때</h2>
+<div class="tw"><table>
+<tr><th>사건</th><th>무엇이 열리나</th></tr>
+<tr><td class="n">시작</td><td>몸 4줄과 화력, 재, 라이터, 프레스. 줄마다 <b>2단계까지</b>(공기통은 6칸까지)</td></tr>
+<tr><td class="n">부표 1 (벽돌 80)</td><td>보급 상자가 다리 끝에 내려옵니다: 가스 토치, 연료통, 수거 드론, 공기 보급소, 산악자전거, 옮겨붙기</td></tr>
+<tr><td class="n">설계도 1장</td><td>줄마다 <b>3~4단계까지</b>(공기통 9칸까지)</td></tr>
+<tr><td class="n">부표 2 (벽돌 700)</td><td>화염방사기, 소이 폭탄, 드론 배터리, 사륜 오토바이, 빨리 타기</td></tr>
+<tr><td class="n">설계도 2장</td><td>줄마다 끝 단계 하나 전까지(공기통 12칸까지)</td></tr>
+<tr><td class="n">설계도 3장</td><td><b>전부</b>. 항공 살포는 부표 3과 함께</td></tr>
+<tr><td class="n">벽돌 2,000</td><td>다리가 배에 닿습니다</td></tr>
+</table></div>
+<p>값이 모자라서 못 사는 일보다 "아직 안 열려서" 못 사는 일이 많게 했습니다. 전표가 쌓여 있다가 설계도를 들고 돌아온 순간 한꺼번에 여러 개를 사게 됩니다. SCRAPSCRAP에서 판올림 날에 몰아서 사던 그 순간입니다.</p>
+
+<h2>단말기 화면</h2>
+<svg viewBox="0 0 960 470" role="img" aria-label="단말기 화면">
+<rect x="60" y="20" width="840" height="430" fill="#191c1a"/>
+<g font-size="15" fill="#a79f90"><text x="90" y="58" fill="#ece6da" font-weight="700">몸</text><text x="140" y="58">불</text><text x="190" y="58">도구</text><text x="250" y="58">기계</text></g>
+<rect x="86" y="66" width="24" height="2" fill="#ece6da"/>
+<g font-size="15" fill="#ece6da" text-anchor="end"><text x="700" y="58">전표 7</text><text x="790" y="58">부품 4</text><text x="872" y="58" fill="#a79f90">설계도 1</text></g>
+<g font-size="16" fill="#ece6da">
+<rect x="86" y="92" width="788" height="62" fill="#22261f"/><text x="108" y="130">공기통</text><text x="840" y="130" text-anchor="end" font-weight="700">2</text>
+<text x="108" y="208">자루</text><text x="840" y="208" text-anchor="end" font-weight="700">4</text>
+<text x="108" y="286">줍기</text><text x="840" y="286" text-anchor="end" font-weight="700">3</text>
+<text x="108" y="364" fill="#a79f90">걸음</text>
+</g>
+<g>
+<g fill="#ece6da"><rect x="300" y="116" width="12" height="18"/><rect x="316" y="116" width="12" height="18"/><rect x="332" y="116" width="12" height="18"/><rect x="348" y="116" width="12" height="18"/></g>
+<g fill="#3a3f36"><rect x="364" y="116" width="12" height="18"/><rect x="380" y="116" width="12" height="18"/><rect x="396" y="116" width="12" height="18"/><rect x="412" y="116" width="12" height="18"/><rect x="428" y="116" width="12" height="18"/></g>
+<g fill="none" stroke="#3a3f36"><rect x="444.500" y="116.500" width="11" height="17"/><rect x="460.500" y="116.500" width="11" height="17"/><rect x="476.500" y="116.500" width="11" height="17"/></g>
+<g fill="#ece6da"><rect x="300" y="194" width="12" height="18"/><rect x="316" y="194" width="12" height="18"/></g>
+<g fill="#3a3f36"><rect x="332" y="194" width="12" height="18"/><rect x="348" y="194" width="12" height="18"/></g>
+<g fill="none" stroke="#3a3f36"><rect x="364.500" y="194.500" width="11" height="17"/></g>
+<g fill="#ece6da"><rect x="300" y="272" width="12" height="18"/></g>
+<g fill="#3a3f36"><rect x="316" y="272" width="12" height="18"/><rect x="332" y="272" width="12" height="18"/></g>
+<g fill="none" stroke="#3a3f36"><rect x="348.500" y="272.500" width="11" height="17"/></g>
+<g fill="#ece6da"><rect x="300" y="350" width="12" height="18"/><rect x="316" y="350" width="12" height="18"/></g>
+<g fill="none" stroke="#3a3f36"><rect x="332.500" y="350.500" width="11" height="17"/><rect x="348.500" y="350.500" width="11" height="17"/></g>
+</g>
+<g font-size="14" fill="#a79f90"><text x="520" y="130" fill="#ece6da">70초 → 80초</text><text x="520" y="208">40 → 80</text><text x="520" y="286">2.5m → 4m</text><text x="520" y="364">설계도</text></g>
+<text x="90" y="426" font-size="13" fill="#a79f90">채운 칸: 산 단계 · 어두운 칸: 살 수 있는 단계 · 빈 칸: 설계도가 있어야 열림</text>
+</svg>
+<p class="cap">숙소 작업대 앞에 서면 뜨는 화면. 줄 이름, 눈금, 달라지는 숫자, 값. 그 밖의 글은 없다.</p>
+
+<h2>없어지는 것</h2>
+<ul>
+<li class="no">강화 판 123칸과 TAB 화면, 포인트 게이지, "다음에 살 것" 추천</li>
+<li class="no">재로 성냥·가스·기름을 사는 일(R 키)</li>
+<li class="no">도구 16종 가운데 10종: 성냥 다발, 불화살, 드립 토치, 연료 드럼, 신호탄 총, 집속 소이탄, 피뢰침 말뚝, 유도 로켓, 뇌우 호출, 위성 포격</li>
+<li class="no">도구마다 따로 오르던 손에 익기(레벨업까지 몇 그루, 우클릭 기술)</li>
+</ul>
+<p>코드에서 지우지는 않습니다. 숙소 구조에서만 쓰지 않고, 지금까지의 판(v0.11)은 그대로 돌아갑니다. 깬 뒤의 모드나 나중 섬에서 다시 꺼내 쓸 수 있습니다.</p>
+
+<h2>먼저 답해 주신 것</h2>
+<ul>
+<li><b>섬 크기는 해 보면서 정한다.</b> 섬 반지름을 조정판(F9)에 넣겠습니다. 바꾸면 다음에 켤 때 새 크기로 지어집니다. 쌓지 못하는 대신 넓히는 것 말고도, 굵은 나무가 재를 최대 10배 남기는 것이 "한 자리에 많이 쌓인 것" 노릇을 조금 합니다.</li>
+<li><b>다 태운 구역의 공기 규칙은 넣지 않는다.</b> 말씀대로 공기통 강화가 의미를 잃습니다. 대신 위의 <b>공기 보급소</b>(부품으로 사서 섬에 세우는 충전대)가 범위를 넓히는 둘째 길이 됩니다.</li>
+</ul>
+
+<h2>정해 주실 것</h2>
+<div class="q"><b>1</b> 품목 14줄과 도구 6종이 맞나요? 빼거나 넣고 싶은 것이 있으면 짚어 주세요.</div>
+<div class="q"><b>2</b> 손에 익기(도구 레벨과 우클릭 기술)를 빼도 될까요? "많지 않고 직관적"에는 빼는 쪽이 맞지만, 공들여 만든 부분이라 여쭙니다. 남긴다면 우클릭 기술만 도구에 처음부터 붙여 두는 방법도 있습니다.</div>
+<div class="q"><b>3</b> 소모품을 숙소에서 그냥 채워 주는 것, 괜찮을까요? "성냥 5개로 시작"은 그대로이고, 숙소에 들어가면 다시 5개가 됩니다.</div>
+<div class="q"><b>4</b> 돈 이름 "전표"가 어색하면 다른 이름을 알려 주세요.</div>
+<p class="lead">값은 처음 잡은 수입니다. 만든 뒤 조정판의 값 배수로 승준님이 직접 맞추실 수 있게 둡니다.</p>
+</main>
+</body>
+</html>
