@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>불씨 하나 · 새 강화와 단말기</title>
+<style>
+:root{--bg:#15130f;--panel:#1e1b16;--line:#35302a;--text:#ece6da;--dim:#a79f90}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 90px}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:22px;margin:56px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+p{margin:8px 0}
+.lead{color:var(--dim)}
+img{display:block;width:100%;height:auto;margin:14px 0 4px}
+.cap{color:var(--dim);font-size:14px;margin:0 0 14px}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-top:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;white-space:nowrap}
+td.n{white-space:nowrap}
+ul{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+code{background:var(--panel);padding:2px 6px}
+</style>
+</head>
+<body>
+<main>
+<h1>새 강화와 단말기</h1>
+<p class="lead">옛 강화 판을 끄고 새 강화를 넣었습니다. <code>build\OneSparkRoom_p1\Play_camp.bat</code>으로 해 보실 수 있습니다. 품목과 값은 표 한 곳에 모아 두어 언제든 바꿀 수 있습니다.</p>
+
+<h2>단말기</h2>
+<img src="body.jpg" alt="단말기 몸 탭">
+<p class="cap">숙소 작업대 앞에 서면 뜬다. 줄마다 이름, 단계 눈금, 달라지는 숫자, 값. 공기통은 설계도가 더 있어야 다음 단계가 열린다고 나와 있다.</p>
+<img src="tools.jpg" alt="도구 탭">
+<p class="cap">도구 탭. 채워진 칸은 가진 것이다. 아직 열리지 않은 도구는 목록에 없다.</p>
+<img src="machines.jpg" alt="기계 탭">
+<p class="cap">기계 탭은 부품으로 산다.</p>
+<p>눈금은 세 가지입니다. 채운 칸은 산 단계, 어두운 칸은 지금 살 수 있는 단계, 테두리만 있는 칸은 설계도를 더 찾아야 열리는 단계입니다.</p>
+
+<h2>처음에는 일곱 줄만 보인다</h2>
+<div class="tw"><table>
+<tr><th>때</th><th>목록에 나타나는 것</th></tr>
+<tr><td class="n">시작</td><td>공기통, 자루, 줍기 / 화력, 재 / 라이터 / 프레스</td></tr>
+<tr><td class="n">부표 1 (벽돌 80)</td><td>걸음 / 옮겨붙기 / 가스 토치, 드립 토치 / 수거 드론, 산악자전거</td></tr>
+<tr><td class="n">부표 2 (벽돌 300)</td><td>빨리 타기 / 화염방사기, 연료 드럼, 소이 폭탄 / 공기 보급소, 사륜 오토바이</td></tr>
+<tr><td class="n">부표 3 (벽돌 900)</td><td>집속 소이탄, 항공 살포, 위성 포격</td></tr>
+<tr><td class="n">벽돌 2,000</td><td>다리가 배에 닿는다</td></tr>
+</table></div>
+<p>도구는 앞의 것을 가져야 다음 것이 나타납니다. 손에 익기는 그대로 있어서, 도구마다 쓴 만큼 레벨이 오르고 U 키로 작업대를 엽니다.</p>
+
+<h2>현장 화면</h2>
+<img src="hud.jpg" alt="현장 화면">
+<p class="cap">왼쪽 위에 전표, 부품, 설계도. 그 아래 가는 띠가 다음 부표까지 다리가 나간 정도다. 가운데 아래 칸이 공기통(여기서는 9칸).</p>
+<ul>
+<li>재는 돈이 아니게 되어 왼쪽 위의 재 칸과 오른쪽 아래의 "강화 판"을 뺐습니다.</li>
+<li>성냥, 가스, 기름은 숙소를 나설 때 채워집니다. 성냥은 5개까지입니다. 재로 사는 일(R)은 없앴습니다.</li>
+<li>프레스는 처음에 1.2초에 벽돌 하나를 찍고, 강화하면 0.1초까지 빨라집니다.</li>
+</ul>
+
+<h2>공기 보급소</h2>
+<img src="station.jpg" alt="공기 보급소">
+<p class="cap">G를 누르면 발밑에 세운다. 둘레 8m에서는 숙소처럼 공기가 찬다. F로 거둬서 다른 곳에 다시 세울 수 있다. 모양은 아직 임시다.</p>
+
+<h2>아직 아닌 것</h2>
+<ul>
+<li>아래쪽 도구 칸과 재 자루 칸은 옛 모양 그대로입니다. 단말기와 같은 결로 맞추는 일이 남았습니다.</li>
+<li>수거 드론은 사면 예전 드론이 그대로 나옵니다. 4분마다 멈추는 배터리는 넣지 않았습니다.</li>
+<li>값은 처음 잡은 수이고, 실제로 5분에 두 개쯤 사게 되는지는 해 봐야 압니다. 조정판(F9)의 값 배수, 벽돌 하나의 재, 전표 한 장의 벽돌로 맞출 수 있습니다.</li>
+<li>섬 반지름을 조정판에 넣는 일은 아직 하지 않았습니다.</li>
+</ul>
+</main>
+</body>
+</html>
