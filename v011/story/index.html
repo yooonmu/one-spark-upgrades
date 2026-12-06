@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>불씨 하나 · 공기통 1단계와 이야기 설정</title>
+<style>
+:root{--bg:#15130f;--panel:#1e1b16;--line:#35302a;--text:#ece6da;--dim:#a79f90;--ok:#8fbf6a;--open:#d9b04a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 90px}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:22px;margin:60px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:30px 0 6px}
+p{margin:8px 0}
+.lead{color:var(--dim)}
+img{display:block;width:100%;height:auto;margin:14px 0 4px}
+.cap{color:var(--dim);font-size:14px;margin:0 0 14px}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-top:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;white-space:nowrap}
+td.n{white-space:nowrap}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.box{background:var(--panel);padding:16px 20px;margin:14px 0}
+.q{background:var(--panel);padding:12px 18px;margin:10px 0}
+.q b,.pick{color:var(--open)}
+.you{color:var(--ok)}
+</style>
+</head>
+<body>
+<main>
+<h1>공기통 1단계와 이야기 설정</h1>
+<p class="lead">공기통을 시험판에 넣었습니다. 그리고 "길을 놓으려고 불을 태운다는 설정이 얕다"는 말씀에 맞춰, 태우는 이유를 더 깊게 만드는 설정 세 가지를 준비했습니다.</p>
+
+<h2>1. 만든 것: 공기통</h2>
+<p>해 보시려면 <code>build\OneSparkRoom_p1\Play_camp.bat</code>을 실행하세요. 저장은 원래 판과 따로 남습니다.</p>
+<div class="tw"><table>
+<tr><th>상황</th><th>일어나는 일</th></tr>
+<tr><td class="n">숙소 둘레 안(수거함에서 10m)</td><td>공기가 줄지 않습니다. 줄어 있었다면 1.5초 만에 가득 찹니다</td></tr>
+<tr><td class="n">둘레 밖</td><td>계속 줄어듭니다. 3칸, 칸당 10초로 30초입니다</td></tr>
+<tr><td class="n">마지막 칸</td><td>칸이 붉어지고 화면이 점점 어두워집니다</td></tr>
+<tr><td class="n">다 떨어짐</td><td>자루에 든 재를 그 자리에 쏟고, 방의 침대 곁에서 깨어납니다. 쏟은 재는 그 자리에 남아 있어 다시 가서 주울 수 있습니다. 다른 것은 잃지 않습니다</td></tr>
+<tr><td class="n">수거함 곁에서 F</td><td>방으로 들어갑니다. 무기를 바꿔 들고 다시 나갈 수 있습니다</td></tr>
+<tr><td class="n">F9</td><td>조정판. 공기통 칸 수, 칸당 초, 숙소 둘레를 바로 바꿉니다</td></tr>
+</table></div>
+<img src="camp_02_field_safe.jpg" alt="숙소 둘레 안">
+<p class="cap">숙소 둘레 안. 재 자루 위의 세 칸이 공기통이다.</p>
+<img src="camp_04_last_cell.jpg" alt="마지막 칸">
+<p class="cap">마지막 칸. 칸이 붉어지고 화면이 어두워진다.</p>
+<img src="camp_05_wake.jpg" alt="방에서 깨어남">
+<p class="cap">쓰러진 뒤 방에서 깨어난 모습.</p>
+<h3>지운 것</h3>
+<p>낮 10분 시계, 달력, 침대에서 자기, 10일 정산과 상금, 일시정지 메뉴의 "숙소로 돌아가기" 버튼. 간이침대는 깨어나는 자리로 남겼습니다.</p>
+<h3>아직 아닌 것</h3>
+<ul>
+<li>숙소가 섬에 건물로 서 있지 않습니다. 지금은 수거함이 숙소 자리 노릇을 합니다. 숙소 건물과 그 뒤의 바다는 다리 단계에서 함께 만듭니다.</li>
+<li>화면의 다른 표시(위쪽 띠, 지도, "다음에 살 것")는 그대로입니다. 화면 정리 단계에서 걷어 냅니다.</li>
+<li>공기통을 늘리는 강화는 아직 없습니다. 조정판으로만 바꿉니다.</li>
+<li>30초가 짧은지 긴지는 해 보셔야 압니다. 조정판에서 맞춰 보시고 알려 주세요.</li>
+</ul>
+
+<h2>2. 이야기 설정 세 가지</h2>
+<p class="you">섬에 남겨진 사람이 길을 놓는 이야기. 다만 길을 놓으려고 불을 태운다는 설정은 얕고 아쉽다.</p>
+<p>얕게 느껴지는 까닭은 불이 벽돌 재료를 얻는 수단일 뿐이기 때문입니다. 세 안 모두 <b>"태우는 것 자체에 이유가 있다"</b>를 먼저 세웠습니다.</p>
+
+<h3>가. 밑불 <span class="pick">(추천)</span></h3>
+<div class="box">
+<p>섬의 땅은 이탄(풀과 나무가 썩어 쌓인 흙)입니다. 누군가의 불이 땅속으로 들어가 꺼지지 않은 채 몇 달째 번지고 있습니다. 땅에서 올라오는 연기가 섬을 덮어서, 바닷바람이 닿는 숙소 둘레를 벗어나면 공기통 없이는 숨을 쉴 수 없습니다.</p>
+<p>밑불은 나무뿌리를 타고 번집니다. 나무가 서 있는 한 계속 먹을 것이 있습니다. 그래서 내가 먼저 땅 위의 숲을 태워 없앱니다. 한 구역을 다 태우면 그 밑의 불이 굶어 꺼지고 연기가 걷힙니다.</p>
+<p>무전의 구조대는 "연기가 걷혀야 들어간다"고만 합니다. 기다려도 오지 않습니다. 그래서 남은 재를 눌러 벽돌을 만들고, 썰물 때 드러나는 암초를 따라 다리를 놓습니다.</p>
+</div>
+<ul>
+<li><b>공기통의 이유가 섬 자체에 있습니다.</b> 내 불의 연기가 아니라 섬이 숨을 못 쉬게 합니다.</li>
+<li><b>태울수록 숨 쉴 곳이 넓어집니다.</b> 다 태운 구역은 맑은 공기 구역이 됩니다. 공기통 강화와 별개로, 지도가 내 손으로 넓어집니다. "숲이 벽이었다가 빈터가 된다"와 같은 방향입니다.</li>
+<li><b>섬에 남은 것들이 말이 됩니다.</b> 급히 떠난 사람들의 건물과 물건, 먼저 불과 싸우다 떠난 이들의 장비.</li>
+<li><b>여럿이 하기:</b> 같이 남겨진 인부들입니다. 한 사람이 멀리 나가고 다른 사람이 숙소 쪽을 지키는 분업이 자연스럽습니다.</li>
+<li>실제로 이탄 화재는 땅속에서 몇 달씩 타고 독한 연무를 냅니다. 다만 "땅 위를 태우면 밑불이 꺼진다"는 게임을 위한 단순화입니다.</li>
+</ul>
+
+<h3>나. 격리 구역</h3>
+<div class="box">
+<p>섬은 소나무재선충 격리 구역입니다. 나는 감염된 숲을 태우러 들어온 하청 방제 인부입니다. 규정상 섬에 나무가 한 그루라도 남아 있으면 격리가 풀리지 않고, 격리가 풀리지 않으면 어떤 배도 섬에 닿을 수 없습니다. 회사는 연락이 끊겼습니다.</p>
+<p>전부 태워야 나갈 자격이 생기고, 암초 때문에 배가 닿지 않으니 소각재 벽돌로 다리를 놓아야 실제로 나갈 수 있습니다. 공기통은 훈증 약제와 연기 때문에 멥니다.</p>
+</div>
+<ul>
+<li><b>"전부 태운다"에 가장 분명한 이유를 줍니다.</b> 지금 게임의 목표(남은 나무 0)와 그대로 맞습니다.</li>
+<li>뒤로 갈수록 "정말 병 때문인가"라는 의심을 심을 수 있습니다. 예전 이야기의 무전 목소리, 체포 결말과 이어 붙이기 쉽습니다.</li>
+<li>약점: 공기통의 이유가 약합니다. 태운 자리가 맑아지는 식의 변화도 없습니다.</li>
+</ul>
+
+<h3>다. 잿물 공장</h3>
+<div class="box">
+<p>섬은 숲을 태워 잿물(칼륨 비료의 원료)을 만들던 회사의 사업장입니다. 나는 빚을 갚으러 들어온 마지막 인부입니다. 회사가 망해 보급선이 끊겼습니다. 숙소에는 일하던 사람들의 장부와 물건이 남아 있고, 프레스와 수거함은 원래 공장의 설비입니다.</p>
+<p>나는 하던 일을 계속합니다. 다만 이제는 회사가 아니라 나를 위해, 재를 벽돌로 눌러 다리를 놓습니다.</p>
+</div>
+<ul>
+<li><b>기계와 강화가 가장 자연스럽습니다.</b> 프레스, 수거함, 드론이 모두 버려진 공장 설비입니다. 설계도와 부품을 찾아 되살린다는 흐름이 잘 맞습니다.</li>
+<li>약점: 태우는 이유가 결국 "재료"라서, 얕다는 느낌이 가장 덜 풀립니다. 공기통의 이유도 내 불의 연기뿐입니다.</li>
+</ul>
+
+<h3>한눈에</h3>
+<div class="tw"><table>
+<tr><th></th><th>태우는 이유</th><th>공기통의 이유</th><th>태운 자리</th><th>기계의 이유</th></tr>
+<tr><td class="n">가. 밑불</td><td>밑불을 굶기려고</td><td>섬 전체의 연무</td><td>맑은 공기 구역이 된다</td><td>먼저 싸우던 이들의 장비</td></tr>
+<tr><td class="n">나. 격리 구역</td><td>격리를 풀려고</td><td>약제와 연기</td><td>변화 없음</td><td>방제 회사의 장비</td></tr>
+<tr><td class="n">다. 잿물 공장</td><td>재가 재료라서</td><td>내 불의 연기</td><td>변화 없음</td><td>공장 설비</td></tr>
+</table></div>
+<p>섞을 수도 있습니다. 예를 들어 <b>가</b>를 뼈대로 두고, 섬에 있던 것이 <b>다</b>의 잿물 공장이며 밑불을 낸 것도 그 회사였다고 하면, 기계의 이유와 뒤쪽의 반전까지 함께 얻습니다.</p>
+
+<h2>정해 주실 것</h2>
+<div class="q"><b>1</b> 설정: 가, 나, 다, 또는 섞은 안(가 + 다) 가운데 무엇으로 갈까요? 마음에 드는 부분만 짚어 주셔도 됩니다.</div>
+<div class="q"><b>2</b> "다 태운 구역은 공기가 맑아진다"를 규칙으로 넣을까요? 넣으면 공기통 강화와 함께 범위를 넓히는 길이 둘이 됩니다.</div>
+<div class="q"><b>3</b> 공기통을 해 보시고 30초, 숙소 둘레 10m가 어떤지 알려 주세요.</div>
+<p class="lead">다음은 나무 체력, 그리고 프레스·재 벽돌·다리(숙소 뒤 바다 포함)입니다. 이 둘은 어느 설정을 골라도 똑같이 필요합니다.</p>
+</main>
+</body>
+</html>
