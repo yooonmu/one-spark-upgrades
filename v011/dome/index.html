@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>불씨 하나 · 가스 섬과 에어돔, 새 강화 안</title>
+<style>
+:root{--bg:#15130f;--panel:#1e1b16;--line:#35302a;--text:#ece6da;--dim:#a79f90;--spark:#f08a3c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 90px}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:22px;margin:56px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 6px;color:var(--spark)}
+p{margin:8px 0}
+.lead{color:var(--dim)}
+img{display:block;width:100%;height:auto;margin:14px 0 4px}
+.cap{color:var(--dim);font-size:14px;margin:0 0 14px}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+code{background:var(--panel);padding:2px 6px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:400;font-size:14px}
+td.n{white-space:nowrap}
+.new{color:var(--spark)}
+.q{background:var(--panel);border-left:3px solid var(--spark);padding:12px 16px;margin:12px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>가스 섬과 에어돔</h1>
+<p class="lead">1부는 게임에 들어간 것, 2부는 아직 만들지 않은 새 강화 안입니다. <code>build\OneSparkRoom_p1\Play_camp.bat</code>으로 해 보실 수 있습니다.</p>
+
+<h2>1. 들어간 것</h2>
+<img src="out.jpg" alt="밖에서 본 돔">
+<p class="cap">매립지에서 올라온 가스가 섬을 덮었고, 기지만 공기막 돔 안에 있다. 돔 밖에서는 방독면을 쓰고 공기통으로 버틴다.</p>
+<img src="in.jpg" alt="돔 안">
+<p class="cap">돔 안. 숙소와 프레스가 여기 있고 공기가 찬다. 막 너머 숲은 뿌옇게 보인다.</p>
+<img src="gate.jpg" alt="돔의 문">
+<p class="cap">드나드는 곳은 동서남북 문 네 곳뿐이다. 보급 상자가 내리는 착륙판은 숲 쪽 문 밖에 있다.</p>
+<img src="pour.jpg" alt="프레스에 재 붓기">
+<p class="cap">재 수거함을 없앴다. 프레스 곁에서 <code>E</code>로 곧바로 붓는다.</p>
+<img src="room.jpg" alt="숙소 안">
+<p class="cap">숙소에는 쓰는 것만 남겼다: 사물함, 작업대, 주문 단말기, 침대, 방독면.</p>
+<img src="shelf.jpg" alt="진열 선반">
+<p class="cap">헛간에서 주워 온 수집품을 놓는 선반.</p>
+<img src="fall.jpg" alt="쓰러짐">
+<img src="wake.jpg" alt="침대에서 깨어남">
+<p class="cap">공기가 떨어지면 그 자리에 쓰러지고, 숙소 침대에서 눈을 뜬다.</p>
+
+<h2>2. 새 강화 안</h2>
+<p>지금은 22가지가 네 탭에 있고, "화력", "재가 더 나옴"처럼 숫자만 오르는 것이 많습니다. 아래처럼 바꾸려 합니다.</p>
+
+<h3>규칙 세 가지</h3>
+<ol>
+<li><b>숫자가 아니라 물건을 산다.</b> 사는 것은 모두 몸에 차거나, 손에 들거나, 기지에 놓이는 물건이고, 칸·개·대로 센다.</li>
+<li><b>화력은 팔지 않는다.</b> 더 센 불은 더 큰 도구에서 나오고, 도구는 쓸수록 손에 익어 세진다. 이 게임에만 있는 손에 익기가 불의 세기를 전부 맡는다.</li>
+<li><b>처음에는 세 가지만 보인다.</b> 다리에 벽돌이 놓일 때마다 한 줄씩 열린다.</li>
+</ol>
+
+<h3>품목 (22가지 → 15가지)</h3>
+<table>
+<tr><th>열리는 때</th><th>품목</th><th>바뀌는 것</th><th>값</th></tr>
+<tr><td class="n">처음</td><td>공기통</td><td>3칸 → 12칸, 한 번에 1칸</td><td>전표</td></tr>
+<tr><td class="n">처음</td><td>재 자루</td><td>10 → 20 → 40 → 80 → 160</td><td>전표</td></tr>
+<tr><td class="n">처음</td><td>라이터</td><td>성냥 다음 도구</td><td>전표</td></tr>
+<tr><td class="n">벽돌 10</td><td class="new">비상 캔 (새로)</td><td>공기가 떨어지는 순간 저절로 1칸을 채운다. 1 → 3개, 돔에 돌아오면 다시 찬다</td><td>전표</td></tr>
+<tr><td class="n">벽돌 25</td><td>가스 토치</td><td>도구</td><td>전표</td></tr>
+<tr><td class="n">벽돌 25</td><td>갈퀴</td><td>재를 줍는 폭, 2단계</td><td>전표</td></tr>
+<tr><td class="n">벽돌 50</td><td>프레스</td><td>벽돌 찍는 빠르기, 3단계</td><td>부품</td></tr>
+<tr><td class="n">부표 1 (벽돌 80)</td><td>드립 토치</td><td>도구</td><td>전표</td></tr>
+<tr><td class="n">부표 1</td><td>공기 보급소</td><td>돔 밖에 세워 두는 충전 자리, 1 → 3개</td><td>부품</td></tr>
+<tr><td class="n">부표 1</td><td>수거 드론</td><td>재를 주워 프레스로 나른다, 1 → 4대</td><td>부품</td></tr>
+<tr><td class="n">부표 1</td><td>자전거</td><td>탈것</td><td>부품</td></tr>
+<tr><td class="n">벽돌 150</td><td>번짐</td><td>불이 옆 나무로 옮겨붙는다, 5단계</td><td>전표</td></tr>
+<tr><td class="n">벽돌 150</td><td>화염방사기</td><td>도구</td><td>전표</td></tr>
+<tr><td class="n">부표 2 (벽돌 300)</td><td>연료 드럼, 소이 폭탄, ATV</td><td>도구 둘과 탈것</td><td>전표, 부품</td></tr>
+<tr><td class="n">부표 3 (벽돌 900)</td><td>집속 소이탄, 항공 살포, 위성 포격</td><td>도구</td><td>전표</td></tr>
+</table>
+<p>없어지는 것: 화력, 재가 더 나옴, 빨리 타기, 걸음. 걸음은 탈것이 대신합니다.</p>
+
+<h3>불의 세기</h3>
+<table>
+<tr><th>도구</th><th>성냥</th><th>라이터</th><th>가스 토치</th><th>드립 토치</th><th>화염방사기</th><th>연료 드럼</th></tr>
+<tr><td>처음 들었을 때</td><td>1</td><td>1.5</td><td>2.5</td><td>4</td><td>7</td><td>16</td></tr>
+<tr><td>손에 다 익었을 때</td><td>1.4</td><td>2.3</td><td>3.7</td><td>6.5</td><td>14</td><td>28</td></tr>
+</table>
+<p>성냥 한 번의 열을 1로 본 값입니다. 다 익힌 도구도 다음 도구의 처음보다는 약합니다. 굵은 나무는 그만큼 센 도구가 있어야 탑니다. 수치는 조정판(F9)에서 바꿀 수 있게 둡니다.</p>
+
+<h3>탭</h3>
+<p>네 개에서 세 개로: <b>장비</b>(공기통, 비상 캔, 재 자루, 갈퀴) · <b>불</b>(도구, 번짐) · <b>기지</b>(프레스, 공기 보급소, 수거 드론, 탈것). 장비와 불은 각자 사고, 기지는 함께 씁니다.</p>
+
+<h2>정할 것</h2>
+<div class="q"><b>가.</b> 화력 강화를 없애고 도구와 손에 익기로만 세지게 할지.</div>
+<div class="q"><b>나.</b> 품목이 벽돌 수마다 한 줄씩 열리게 할지, 지금처럼 부표마다 묶음으로 열리게 할지.</div>
+<div class="q"><b>다.</b> 비상 캔을 넣을지.</div>
+</main>
+</body>
+</html>
