@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASHWAY · 12월 7일 변경 내용</title>
+<style>
+:root { --bg:#12110f; --panel:#1b1916; --line:#34302a; --ink:#ece4cf; --dim:#a59c88; --ember:#e8792b; --yellow:#e6b93c; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 "Pretendard","Noto Sans KR","Malgun Gothic",sans-serif; }
+header { padding:56px 24px 36px; border-bottom:1px solid var(--line); }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+h1 { margin:0; font-size:44px; letter-spacing:.06em; font-weight:900; }
+h1 span { color:var(--ember); }
+header p { margin:10px 0 0; color:var(--dim); }
+nav { position:sticky; top:0; background:rgba(18,17,15,.94); border-bottom:1px solid var(--line); z-index:5; }
+nav .wrap { display:flex; gap:20px; flex-wrap:wrap; padding-top:12px; padding-bottom:12px; }
+nav a { color:var(--dim); text-decoration:none; font-size:14px; }
+nav a:hover { color:var(--ink); }
+section { padding:48px 0 12px; }
+h2 { font-size:26px; margin:0 0 6px; padding-left:14px; border-left:5px solid var(--ember); }
+h2 + p { color:var(--dim); margin:0 0 22px; }
+h3 { font-size:18px; margin:30px 0 8px; }
+figure { margin:14px 0 6px; }
+img { width:100%; display:block; border:1px solid var(--line); background:#000; }
+figcaption { color:var(--dim); font-size:14px; padding:8px 2px 0; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.three { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.tag { display:inline-block; font-size:12px; padding:1px 8px; margin-right:6px; background:var(--line); color:var(--dim); }
+.tag.after { background:var(--ember); color:#1a120a; font-weight:700; }
+table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--dim); font-weight:600; font-size:13px; }
+td.n { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.good { color:#9fce7a; }
+.card { background:var(--panel); border:1px solid var(--line); border-left:5px solid var(--yellow); padding:20px 22px; margin:18px 0; }
+.card h3 { margin:0 0 6px; font-size:19px; }
+.card .why { color:var(--dim); margin:0 0 12px; }
+.opt { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.opt div { border:1px solid var(--line); padding:12px 14px; }
+.opt b { display:block; margin-bottom:4px; }
+.opt .rec { border-color:var(--ember); }
+.opt .rec b::after { content:" · 권함"; color:var(--ember); font-weight:600; }
+ul { margin:6px 0 0; padding-left:20px; }
+li { margin:3px 0; }
+footer { padding:40px 0 70px; color:var(--dim); font-size:14px; }
+@media (max-width:760px) { .two, .three, .opt { grid-template-columns:1fr; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>ASH<span>WAY</span></h1>
+<p>2026년 12월 7일 변경 내용 · 시험판 <code>Ashway_p1.zip</code> (v0.12) · 옛 이름 "불씨 하나 / One Spark"</p>
+</div></header>
+<nav><div class="wrap">
+<a href="#name">이름과 타이틀</a><a href="#press">프레스와 벽돌</a><a href="#order">주문과 시설</a><a href="#fire">불 붙이기</a><a href="#guide">가이드와 화면</a><a href="#look">겉모습</a><a href="#perf">끊김</a><a href="#decide">정할 것 7가지</a>
+</div></nav>
+<div class="wrap">
+
+<section id="name">
+<h2>이름과 타이틀</h2>
+<p>게임 이름이 ASHWAY로 바뀌었습니다. 한국어 모드에서도 번역하지 않습니다.</p>
+<figure><img src="img/menu.jpg" alt="새 시작 메뉴"><figcaption>시작 메뉴. 뒤에는 다리가 놓일 바다 위에서 섬을 돌아보는 장면이 천천히 흐릅니다. 버튼은 게임 안 목표 판과 같은 모양입니다.</figcaption></figure>
+<div class="two">
+<figure><img src="img/loading.jpg" alt="로딩 화면"><figcaption>로딩 화면. 진행 막대 대신 로고 아래 벽돌이 한 장씩 깔립니다.</figcaption></figure>
+<figure><img src="img/logo.jpg" alt="로고 견본"><figcaption>로고. 글자를 재 벽돌 세 켜로 쌓았고, 맨 앞에 방금 놓은 한 장만 불씨색입니다.</figcaption></figure>
+</div>
+<ul>
+<li>실행 파일은 <code>Ashway.exe</code>이고, 바로 켜면 새 구조로 시작합니다. 고도 로고 대신 벽돌로 쌓은 A 아이콘이 붙습니다.</li>
+<li>이전 저장과 설정은 그대로 이어집니다.</li>
+</ul>
+</section>
+
+<section id="press">
+<h2>프레스와 벽돌</h2>
+<p>재를 붓고, 눌리고, 벽돌과 전표가 나오는 과정이 눈과 귀로 따라가지게 했습니다.</p>
+<div class="two">
+<figure><img src="img/pour.jpg" alt="재 붓기"><figcaption>자루에 든 만큼 오래 쏟아집니다. 재 50이면 10초 동안 줄기와 소리가 이어지고, 깔때기에 재 더미가 차오릅니다.</figcaption></figure>
+<figure><img src="img/press.jpg" alt="프레스"><figcaption>누름판이 내려가면 먼지가 피고 쿵 소리가 납니다. 전표는 오른쪽 조작함에서 밀려 나와 앞으로 기울인 받침에 쌓입니다.</figcaption></figure>
+</div>
+<figure><img src="img/stack.jpg" alt="적치대"><figcaption>벽돌은 롤러를 타고 굴러 나와 적치대에 아래층부터 쌓입니다.</figcaption></figure>
+<h3>가까이 던질 때는 낮게</h3>
+<div class="two">
+<figure><img src="img/throw_b.jpg" alt="던지기 전"><figcaption><span class="tag">전</span>벽돌이 머리 위로 올라가 화면을 가렸습니다.</figcaption></figure>
+<figure><img src="img/throw_a.jpg" alt="던지기 후"><figcaption><span class="tag after">후</span>무릎 높이에서 낮게 날아갑니다. 멀리 던질 때만 높이 뜹니다.</figcaption></figure>
+</div>
+<ul>
+<li>프레스, 전표, 재 붓기, 벽돌 들기·던지기·놓이기·첨벙, 비상 캔, 상자, 시설 조립 소리 17종을 실제 녹음(CC0)으로 다시 만들었습니다.</li>
+<li>벽돌을 든 동안에는 도구와 성냥갑이 보이지 않습니다.</li>
+</ul>
+</section>
+
+<section id="order">
+<h2>주문과 시설</h2>
+<p>여러 개를 주문하면 품목마다 상자 하나가 오고, 다가서면 차례로 열립니다.</p>
+<figure><img src="img/crate.jpg" alt="상자 열기"><figcaption>상자가 하나씩 열리며 물건이 솟아 들어오고, 조준점 아래에 그림과 이름이 든 카드가 뜹니다. 방위 띠에는 상자 그림과 지금 목표를 가리키는 노란 세모가 찍힙니다.</figcaption></figure>
+<h3>품목마다 다른 모형</h3>
+<div class="two">
+<figure><img src="img/props_b.jpg" alt="모형 전"><figcaption><span class="tag">전</span>도구가 아니면 전부 같은 부품 통이었습니다.</figcaption></figure>
+<figure><img src="img/props_a.jpg" alt="모형 후"><figcaption><span class="tag after">후</span>공기통, 마대, 지게, 산소 캔, 갈퀴, 안테나, 드론 등 12종.</figcaption></figure>
+</div>
+<h3>시설은 그 자리에서 조립됩니다</h3>
+<div class="three">
+<figure><img src="img/build1.jpg" alt="조립 1"><figcaption>받침</figcaption></figure>
+<figure><img src="img/build2.jpg" alt="조립 2"><figcaption>뼈대</figcaption></figure>
+<figure><img src="img/build3.jpg" alt="조립 3"><figcaption>잔 부품까지 약 2초</figcaption></figure>
+</div>
+<ul><li>나중에 시설이 들어설 빈 자리에 서도 "발전기 자리" 같은 이름이 뜨지 않습니다.</li></ul>
+</section>
+
+<section id="fire">
+<h2>불 붙이기</h2>
+<p>왼쪽 클릭 하나로 긋고 붙입니다. 강화는 "곁 나무를 바로 붙인다"에서 "열을 나눠 준다"로 바뀌었습니다.</p>
+<figure><img src="img/heat.jpg" alt="나무 달구기"><figcaption>나무에 대고 누르면 막대가 찹니다. 손을 떼고 돌아와 겨누기만 해도 달궈진 만큼 막대가 차 있어, 이어서 붙일 수 있음을 압니다.</figcaption></figure>
+<table>
+<tr><th>칸</th><th>바뀐 동작</th></tr>
+<tr><td class="n">성냥 1</td><td>나무를 붙이고 5초 안에 대는 다음 나무는 30% 달궈진 채 시작</td></tr>
+<tr><td class="n">성냥 2</td><td>우클릭으로 5m 앞 나무에 성냥을 던져 멀리서 달굼</td></tr>
+<tr><td class="n">성냥 3</td><td>붙인 나무 곁 두 그루도 함께 달궈짐 (예전에는 8% 확률)</td></tr>
+<tr><td class="n">라이터 1</td><td>누른 채 걸으면 겨누지 않아도 앞쪽 나무가 달궈짐</td></tr>
+<tr><td class="n">라이터 2</td><td>불이 달리는 길가 나무마다 열을 한 번씩. 가는 나무는 붙고 굵은 나무는 그을림</td></tr>
+<tr><td class="n">라이터 3</td><td>손이 더 멀리 닿고 8% 빨리 붙음 (새 구조에서 적용되지 않던 것을 고침)</td></tr>
+</table>
+<h3>타는 나무 껍질</h3>
+<div class="two">
+<figure><img src="img/bark_b.jpg" alt="껍질 전"><figcaption><span class="tag">전</span>줄기 전체에 밝은 점이 고르게 박혀 있었습니다.</figcaption></figure>
+<figure><img src="img/bark_a.jpg" alt="껍질 후"><figcaption><span class="tag after">후</span>불씨가 갈라진 틈에만 남고 밝기는 절반입니다.</figcaption></figure>
+</div>
+</section>
+
+<section id="guide">
+<h2>가이드와 화면 글자</h2>
+<p>목표가 끊기지 않고 이어지게 하고, 본 것을 다시 말하는 글자는 없앴습니다.</p>
+<ul>
+<li>불이 붙는 순간 첫 목표가 완료됩니다. 예전에는 나무가 다 타서 쓰러져야 완료됐습니다.</li>
+<li>다음 목표가 "재 모으기 0/10"으로, 벽돌 하나(전표 한 장) 분량까지 모으게 합니다.</li>
+<li>전표까지 남은 재 띠는 프레스 곁에서만 보입니다.</li>
+<li>사물함, 단말기, 작업대 앞에서는 손에 든 도구와 성냥갑이 내려갑니다.</li>
+<li>"불붙었다!", "송진 폭발!", "부품 +N", "설계도 +1", "+N 획득" 팝업을 없앴습니다.</li>
+<li>작업대, 단말기, 메뉴 문구를 짧게 다듬고 용어를 통일했습니다(착륙판, 가방, 도구, 옮겨붙기, 공기 보급소).</li>
+</ul>
+</section>
+
+<section id="look">
+<h2>겉모습</h2>
+<p>처음 15분을 캡처로 훑어 눈에 띄게 약한 곳부터 고쳤습니다.</p>
+<figure><img src="img/ash.jpg" alt="재 더미 전후"><figcaption>재 더미. 왼쪽이 전, 오른쪽이 후. 흰 더미와 빛나는 주황 테를 없애고 잿빛으로 낮췄습니다.</figcaption></figure>
+<figure><img src="img/shore.jpg" alt="물가 전후"><figcaption>물가. 왼쪽이 전, 오른쪽이 후. 형광 청록 띠 대신 끊긴 거품으로 바꿨습니다.</figcaption></figure>
+<div class="two">
+<figure><img src="img/locker_b.jpg" alt="사물함 전"><figcaption><span class="tag">전</span>빈 선반뿐이었습니다.</figcaption></figure>
+<figure><img src="img/locker_a.jpg" alt="사물함 후"><figcaption><span class="tag after">후</span>테이프와 장갑, 정화통, 손전등, 문 안쪽의 점검표와 방독면.</figcaption></figure>
+</div>
+</section>
+
+<section id="perf">
+<h2>끊김</h2>
+<p>3440x1440 기준으로 잰 값입니다. 순간적으로 멈추던 곳을 로딩 화면 뒤로 옮겼습니다.</p>
+<table>
+<tr><th>순간</th><th>전</th><th>후</th></tr>
+<tr><td>시작하기를 누른 뒤 멈춤</td><td class="n">4.1~5.3초</td><td class="n good">0.05초</td></tr>
+<tr><td>처음 벽돌 들기</td><td class="n">71~90ms</td><td class="n good">8ms</td></tr>
+<tr><td>시설을 받는 순간</td><td class="n">213~502ms</td><td class="n good">19~46ms</td></tr>
+<tr><td>첫 배송 드론</td><td class="n">160ms</td><td class="n good">10ms</td></tr>
+<tr><td>첫 상자 열기</td><td class="n">628~751ms</td><td class="n good">53~62ms</td></tr>
+<tr><td>로딩 시간</td><td class="n">약 6초</td><td class="n">8~9.6초</td></tr>
+</table>
+<ul>
+<li>그래픽 '보통'(기본값)에서는 측정한 모든 장면이 144Hz 예산(6.9ms) 안에 들어옵니다.</li>
+<li>게임을 처음 설치해 켜는 경우는 재지 못했습니다. 첫 실행에서는 끊김이 더 있을 수 있습니다.</li>
+</ul>
+</section>
+
+<section id="decide">
+<h2>정할 것 7가지</h2>
+<p>앞의 셋은 방향이 갈리는 결정이고, 뒤의 넷은 플레이해 보고 판단하실 것입니다.</p>
+
+<div class="card">
+<h3>1. 로딩이 2~3초 늘어난 것</h3>
+<p class="why">시작하기를 누른 뒤 4~5초 멈추던 것을 없앤 대가입니다. 기지와 숙소를 미리 지어 두느라 로딩 막대가 1초쯤 두 번 멈춥니다. 전체로 보면 기다리는 시간은 2초쯤 줄었습니다.</p>
+<div class="opt">
+<div class="rec"><b>받아들인다</b>멈춘 것처럼 보이는 검은 화면이 사라집니다. 로딩 화면은 움직이고 있어 기다릴 만합니다.</div>
+<div><b>더 줄여 본다</b>미리 짓는 일을 여러 프레임에 나눠 막대가 멈추지 않게 합니다. 작업이 더 들고 로딩 시간 자체는 크게 줄지 않습니다.</div>
+</div>
+</div>
+
+<div class="card">
+<h3>2. 그래픽 '높음'에서 144Hz를 맞출지</h3>
+<p class="why">'높음'에서는 숙소 7.46ms, 불타는 숲 약 7.4ms로 예산 6.9ms를 넘습니다. 그림자 음영, 나무, 빛 번짐처럼 그리는 양 자체가 많아서, 화면을 바꾸지 않고는 더 줄일 방법을 찾지 못했습니다.</p>
+<div class="opt">
+<div class="rec"><b>'보통'을 기준으로 둔다</b>기본값인 '보통'은 이미 예산 안입니다. '높음'은 더 좋은 PC용으로 두고 손대지 않습니다. 화질 저하가 없습니다.</div>
+<div><b>'높음'도 맞춘다</b>음영(SSAO)이나 빛 번짐을 조금 낮춥니다. 약 0.5~1ms를 벌지만 "화질 저하 금지" 원칙과 부딪힙니다.</div>
+</div>
+</div>
+
+<div class="card">
+<h3>3. 단말기 색을 다른 화면과 맞출지</h3>
+<p class="why">지금 화면마다 색이 다릅니다. 단말기는 검은 바탕에 청록·초록·주황, 게임 중 표시와 일시정지는 노랑·검정, 작업대는 흰 글씨입니다.</p>
+<div class="two">
+<figure><img src="img/term.jpg" alt="단말기"><figcaption>주문 단말기 (청록·초록·주황)</figcaption></figure>
+<figure><img src="img/pause.jpg" alt="일시정지"><figcaption>일시정지 메뉴 (노랑·검정)</figcaption></figure>
+</div>
+<div class="opt">
+<div><b>노랑·검정으로 통일</b>게임 전체가 한 벌로 보입니다. 청록은 "받음/완료" 표시에만 씁니다. 대신 브라운관 단말기라는 개성이 줄어듭니다.</div>
+<div class="rec"><b>단말기는 그대로 둔다</b>단말기는 게임 속 기계의 화면이라 색이 달라도 설정상 자연스럽습니다. 작업대만 노랑·검정 쪽으로 맞춥니다.</div>
+</div>
+</div>
+
+<div class="card">
+<h3>4. 나머지 강화 24칸을 언제 바꿀지</h3>
+<p class="why">성냥·라이터 6칸은 "열을 주는 방식"으로 바꿨습니다. 가스 토치부터 위성 포격까지 24칸은 아직 옛 방식이라, 곁 나무를 붙인다는 설명과 달리 조금 달구고 끝나는 것이 섞여 있습니다.</p>
+<div class="opt">
+<div class="rec"><b>6칸을 플레이해 본 뒤</b>"미리 달구기"가 재미있는지 먼저 확인하고, 괜찮으면 같은 방식으로 넓힙니다. 처음 15분에는 성냥과 라이터만 나옵니다.</div>
+<div><b>지금 전부</b>한 번에 끝나지만, 후반 도구는 밸런스를 아직 잡지 않은 구간이라 수치를 다시 손볼 가능성이 큽니다.</div>
+</div>
+</div>
+
+<div class="card">
+<h3>5. 새 소리 듣고 판단</h3>
+<p class="why">17종 모두 측정만 했고 게임 안에서 들어 본 사람이 없습니다.</p>
+<ul>
+<li>프레스가 쇠 유압 프레스처럼 들리는지, 몇 분 들어도 피곤하지 않은지</li>
+<li>재 붓는 소리가 모래나 자갈처럼 들리지 않는지</li>
+<li>전표 나오는 소리가 사무실 프린터 같지 않은지</li>
+<li>비상 캔의 쉬익 소리가 날카롭지 않은지, 새 줄마다 나는 첨벙이 너무 잦지 않은지</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>6. 타이틀 화면 세 가지</h3>
+<p class="why">맨 위 시작 메뉴 캡처를 보고 판단해 주세요.</p>
+<ul>
+<li>메뉴 뒤 가스 효과가 꽤 누렇고 탁합니다. 짙기가 괜찮은지</li>
+<li>로고의 S 가운데 세로 줄눈이 흠집처럼 보이지 않는지</li>
+<li>첫 버튼(이어하기)만 밝게 칠한 강조가 과하지 않은지</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>7. 플레이하며 볼 것</h3>
+<p class="why">고친 결과가 다른 문제를 만들지 않았는지 확인이 필요한 것들입니다.</p>
+<ul>
+<li>재 더미가 어두워져 숲 바닥에서 찾기 어렵지 않은지</li>
+<li>타는 나무가 덜 화려해졌는데, 어느 나무가 타는지 한눈에 보이는지</li>
+<li>상자 위에서 갈퀴와 자전거 모형이 너무 가늘지 않은지</li>
+<li>15분 안에 라이터와 탐지 안테나까지 닿는지</li>
+</ul>
+</div>
+</section>
+
+<footer>
+아직 남은 것: 달구는 동안 줄기 둘레에 떠 보이는 어두운 조각, 납작한 원판 같은 신호 연기, 깔때기 앞에서 적치대가 화면 밖인 것, 수평으로 던지면 착지가 안 보이는 것, 단말기 옆 창문이 대신 선택되는 것.
+</footer>
+</div>
+</body>
+</html>
