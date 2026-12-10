@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASHWAY · 새 설정 변경 정리</title>
+<style>
+:root { --bg:#12110f; --panel:#1b1916; --line:#34302a; --ink:#ece4cf; --dim:#a59c88; --ember:#e8792b; --yellow:#e6b93c; --green:#7fb069; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 "Pretendard","Noto Sans KR","Malgun Gothic",sans-serif; }
+header { padding:52px 24px 32px; border-bottom:1px solid var(--line); }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+h1 { margin:0; font-size:40px; letter-spacing:.08em; font-weight:800; }
+header p { margin:10px 0 0; color:var(--dim); }
+nav { position:sticky; top:0; background:rgba(18,17,15,.94); border-bottom:1px solid var(--line); z-index:5; }
+nav .wrap { display:flex; gap:20px; flex-wrap:wrap; padding-top:12px; padding-bottom:12px; }
+nav a { color:var(--dim); text-decoration:none; font-size:14px; }
+nav a:hover { color:var(--ink); }
+section { padding:46px 0 10px; }
+h2 { font-size:26px; margin:0 0 6px; padding-left:14px; border-left:5px solid var(--ember); }
+h2 + p { color:var(--dim); margin:0 0 20px; }
+h3 { font-size:18px; margin:28px 0 8px; }
+figure { margin:14px 0 6px; }
+img { width:100%; display:block; border:1px solid var(--line); background:#000; }
+figcaption { color:var(--dim); font-size:14px; padding:8px 2px 0; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.three { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+.tag { display:inline-block; font-size:12px; padding:1px 8px; margin-right:6px; font-weight:700; color:#1a120a; }
+.tag.b { background:#8a8170; } .tag.a { background:var(--green); }
+table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--dim); font-weight:600; font-size:13px; }
+td.n { white-space:nowrap; color:var(--yellow); font-weight:700; }
+.card { background:var(--panel); border:1px solid var(--line); border-left:5px solid var(--yellow); padding:18px 22px; margin:16px 0; }
+.card h3 { margin:0 0 6px; }
+ol, ul { margin:6px 0 0; padding-left:22px; }
+li { margin:4px 0; }
+.note { color:var(--dim); font-size:14px; }
+footer { padding:36px 0 70px; color:var(--dim); font-size:14px; }
+@media (max-width:760px) { .two, .three { grid-template-columns:1fr; } h1 { font-size:30px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>ASHWAY</h1>
+<p>새 설정 "추락한 외계인 + 산소 섬" 변경 정리 · 2026년 12월 11일 · 시험판 로컬 빌드 12/11 02:17 (드라이브에는 아직 안 올림)</p>
+</div></header>
+<nav><div class="wrap">
+<a href="#sum">한눈에</a><a href="#open">시작 장면</a><a href="#capsule">탈출 캡슐</a><a href="#hand">손</a><a href="#match">성냥 줍기</a><a href="#ore">원료</a><a href="#hull">선체</a><a href="#sky">하늘</a><a href="#perf">끊김</a><a href="#qa">QA·버그</a><a href="#ask">봐 주실 것</a>
+</div></nav>
+<div class="wrap">
+
+<section id="sum">
+<h2>한눈에</h2>
+<p>규칙과 수치는 그대로이고, 보이는 것과 시작 흐름이 새 설정으로 바뀌었습니다. 숙소 구조 시험판에만 들어가 있고 v0.11 본편은 그대로입니다.</p>
+<table>
+<tr><th>무엇</th><th>바뀐 것</th></tr>
+<tr><td>시작</td><td>새 판은 찌그러진 탈출 캡슐 안에서 숨이 막힌 채 깨어나 호흡기를 쓰고 일어서는 19.6초 장면으로 시작합니다. 글자는 없고, 아무 키나 누르면 건너뜁니다. 한 번만 나옵니다.</td></tr>
+<tr><td>숙소 → 탈출 캡슐</td><td>조립식 숙소가 캡슐로 바뀌었습니다. 돔 문에는 산소 경고 표지가 있고, 밀봉된 잎 표본과 HUD의 CO₂ 표시가 들어갔습니다.</td></tr>
+<tr><td>손</td><td>세 손가락 맨손(손 A)입니다. 모든 동작에 들어갔고, 첫 성냥만 서툴게 긋습니다.</td></tr>
+<tr><td>성냥</td><td>빈손으로 시작해 첫 헛간 궤짝에서 성냥갑을 줍습니다. 첫 목표는 "헛간 살펴보기"입니다.</td></tr>
+<tr><td>전표 → 원료</td><td>프레스 조작함의 홈통에서 탁한 청록색 원료 덩어리가 나와 받침에 쌓입니다(12개, 넘치면 바닥). 떨어질 때와 주울 때 소리가 납니다.</td></tr>
+<tr><td>배 → 선체</td><td>암초 끝에 우주선 선체가 걸려 있고 잔해와 부표가 흩어져 있습니다. 타이틀 화면도 이 구도입니다.</td></tr>
+<tr><td>하늘</td><td>처음엔 맑고, 태운 비율이 오를수록 하늘·잎·먼 숲·바다가 흐리고 잿빛으로 바뀝니다.</td></tr>
+<tr><td>끊김</td><td>시작 버튼을 누른 뒤의 멈춤(55ms)과 첫 원료가 나올 때의 멈춤(57ms)을 없앴습니다.</td></tr>
+</table>
+</section>
+
+<section id="open">
+<h2>시작 장면 (새 판, 19.6초)</h2>
+<p>누운 채 숨이 막힘 → 벽을 짚고 일어남 → 바닥의 호흡기를 쥐어 씀 → 숨이 돌아오고 돔 문 쪽을 봄 → 호흡기를 벗고 섬.</p>
+<div class="two">
+<figure><img src="img/op_a.jpg" alt=""><figcaption>3.6초 · 흐린 눈으로 캡슐 천장을 봅니다</figcaption></figure>
+<figure><img src="img/op_b.jpg" alt=""><figcaption>7.0초 · 왼손으로 선체 안벽을 짚고 몸을 일으킵니다</figcaption></figure>
+<figure><img src="img/op_c.jpg" alt=""><figcaption>11.6초 · 바닥의 호흡기를 쥡니다</figcaption></figure>
+<figure><img src="img/op_d.jpg" alt=""><figcaption>15.6초 · 숨을 돌리고 돔 문(산소 경고 표지) 쪽을 바라봅니다</figcaption></figure>
+</div>
+<h3>QA 뒤 고친 것</h3>
+<div class="two">
+<figure><img src="img/op_fix_before.jpg" alt=""><figcaption><span class="tag b">전</span>16.8초 · 호흡기를 벗을 때 검은 덩어리가 화면을 덮었습니다</figcaption></figure>
+<figure><img src="img/op_fix_after.jpg" alt=""><figcaption><span class="tag a">후</span>같은 순간 · 화면이 깨끗합니다</figcaption></figure>
+</div>
+<figure><img src="img/op_e.jpg" alt=""><figcaption>17.2초 · 벗은 호흡기를 쥔 손이 내려갑니다</figcaption></figure>
+<p class="note">이 밖에 벽을 짚는 손이 허공에 뜨던 것, 호흡기를 쓴 직후 화면 가운데 검은 V자 손이 남던 것도 고쳤습니다.</p>
+</section>
+
+<section id="capsule">
+<h2>탈출 캡슐</h2>
+<p>숙소 자리에 캡슐이 누워 있습니다. 침대·사물함·제작 단말기는 캡슐 안에 있습니다.</p>
+<div class="two">
+<figure><img src="img/cap_before.jpg" alt=""><figcaption><span class="tag b">전</span>조립식 숙소</figcaption></figure>
+<figure><img src="img/cap_after.jpg" alt=""><figcaption><span class="tag a">후</span>탈출 캡슐</figcaption></figure>
+</div>
+<div class="three">
+<figure><img src="img/cap_mark.jpg" alt=""><figcaption>돔 문의 산소 경고 표지(몸 A 실루엣, 글자 없음)</figcaption></figure>
+<figure><img src="img/cap_leaf.jpg" alt=""><figcaption>밀봉된 잎 표본</figcaption></figure>
+<figure><img src="img/cap_hud.jpg" alt=""><figcaption>HUD 공기통의 CO₂ 표시</figcaption></figure>
+</div>
+</section>
+
+<section id="hand">
+<h2>세 손가락 손 (손 A)</h2>
+<p>손가락 둘과 엄지, 마디 넷, 푸른빛이 도는 잿빛입니다. 빈손·벽돌 들기·던지기·성냥·라이터 모든 동작에 들어갔습니다.</p>
+<div class="two">
+<figure><img src="img/hand_idle.jpg" alt=""><figcaption>빈손</figcaption></figure>
+<figure><img src="img/hand_throw.jpg" alt=""><figcaption>벽돌 던지기</figcaption></figure>
+</div>
+<h3>QA 뒤 고친 것</h3>
+<div class="two">
+<figure><img src="img/hand_dark_before.jpg" alt=""><figcaption><span class="tag b">전</span>캡슐 안에서 손이 거의 검게 보였습니다</figcaption></figure>
+<figure><img src="img/hand_dark_after.jpg" alt=""><figcaption><span class="tag a">후</span>캡슐 지붕 아래 빛을 받아 푸른 잿빛으로 보입니다</figcaption></figure>
+<figure><img src="img/lighter_before.jpg" alt=""><figcaption><span class="tag b">전</span>라이터가 자루 칸에 가렸습니다</figcaption></figure>
+<figure><img src="img/lighter_after.jpg" alt=""><figcaption><span class="tag a">후</span>손을 조금 안쪽 위로 옮겼습니다(숙소 구조에서만)</figcaption></figure>
+</div>
+<p class="note">벽돌을 들 때 앞으로 곧게 뻗던 엄지도 접었습니다.</p>
+</section>
+
+<section id="match">
+<h2>성냥 줍기</h2>
+<p>새 판은 빈손으로 시작합니다. 돔 옆 첫 헛간의 궤짝 위에 성냥갑이 있습니다. 예전 저장이나 이어 하기는 성냥을 든 채 시작합니다.</p>
+<div class="two">
+<figure><img src="img/match_shed.jpg" alt=""><figcaption>목표 "헛간 살펴보기" · 궤짝 위 성냥갑에서 E</figcaption></figure>
+<figure><img src="img/first_strike.jpg" alt=""><figcaption>첫 성냥만 서툴게 긋습니다(처음 보는 지구 도구)</figcaption></figure>
+</div>
+</section>
+
+<section id="ore">
+<h2>전표 → 원료 덩어리</h2>
+<p>재를 누른 프레스에서 귀한 성분이 작은 덩어리로 빠져나옵니다. 화면 이름은 "원료"입니다.</p>
+<div class="two">
+<figure><img src="img/ore_out.jpg" alt=""><figcaption>조작함 홈통에서 미끄러져 나옵니다</figcaption></figure>
+<figure><img src="img/ore_tray.jpg" alt=""><figcaption>받침에 12개까지 쌓입니다</figcaption></figure>
+</div>
+</section>
+
+<section id="hull">
+<h2>암초 끝 선체</h2>
+<p>우주선 본체가 얕은 암초 끝에 걸려 있고, 부품이 암초를 따라 흩어져 있습니다(부표 4곳). 단말기의 다리 진행 띠에도 "선체"로 나옵니다.</p>
+<div class="two">
+<figure><img src="img/shore_before.jpg" alt=""><figcaption><span class="tag b">전</span>바닷가</figcaption></figure>
+<figure><img src="img/shore_after.jpg" alt=""><figcaption><span class="tag a">후</span>수평선 위 선체와 잔해</figcaption></figure>
+</div>
+<figure><img src="img/hull_near.jpg" alt=""><figcaption>다리 끝 20m 앞의 선체</figcaption></figure>
+<figure><img src="img/title.jpg" alt=""><figcaption>타이틀도 선체 구도</figcaption></figure>
+<p class="note">선체 캡처는 손을 넣기 전에 찍어 성냥갑과 성냥이 떠 있는 옛 1인칭 화면입니다.</p>
+</section>
+
+<section id="sky">
+<h2>태울수록 흐려지는 하늘</h2>
+<p>태운 비율에 따라 바로 바뀝니다. 0%는 맑은 하늘입니다.</p>
+<div class="three">
+<figure><img src="img/sky0.jpg" alt=""><figcaption>태운 비율 0%</figcaption></figure>
+<figure><img src="img/sky50.jpg" alt=""><figcaption>50%</figcaption></figure>
+<figure><img src="img/sky100.jpg" alt=""><figcaption>100%</figcaption></figure>
+</div>
+</section>
+
+<section id="perf">
+<h2>끊김 수정</h2>
+<p>로딩 화면 뒤에서 기지·캡슐 안·원료 덩어리·시작 장면의 호흡기를 미리 한 번씩 그려 둡니다. 3440x1440 '보통', 다른 프로그램 없이 측정했습니다.</p>
+<table>
+<tr><th>장면</th><th>전</th><th>후</th></tr>
+<tr><td>시작 버튼 뒤 첫 두 프레임</td><td>56.8 / 53.6ms</td><td class="n">4.0 / 6.3ms</td></tr>
+<tr><td>첫 원료가 나올 때</td><td>56.7ms 멈춤</td><td class="n">멈춤 없음</td></tr>
+<tr><td>시작 장면 19.6초 중 가장 느린 프레임</td><td>56.8ms</td><td class="n">8.0ms</td></tr>
+<tr><td>장면별 GPU 시간(14곳)</td><td>최대 5.96ms</td><td class="n">최대 5.98ms (차이 ±0.1ms, 기준 6.9ms)</td></tr>
+<tr><td>로딩</td><td colspan="2">미리 그리는 데 0.05~0.1초 늘어남(측정 편차 안)</td></tr>
+</table>
+<p class="note">전후 화면을 픽셀 단위로 비교했고, 다른 곳은 손 흔들림과 바람에 움직인 숲뿐이었습니다.</p>
+</section>
+
+<section id="qa">
+<h2>QA와 고친 버그</h2>
+<p>새로 내보낸 시험판으로 처음 15분을 플레이했습니다. 테스트 봇이 라이터를 12:47에 받았고, 콘솔 오류는 0건이었습니다.</p>
+<table>
+<tr><th>버그</th><th>고친 것</th></tr>
+<tr><td>재를 10보다 적게 부어도 목표가 "원료 줍기"로 넘어가는데, 원료는 안 나옴(첫 회차는 재 2~4라 거의 모두 겪음)</td><td>벽돌 한 개 분량을 다 부어야 넘어갑니다. "재 모으기 x/10"에 깔때기에 이미 부은 재도 셉니다.</td></tr>
+<tr><td>시작 장면의 손·호흡기 세 곳</td><td>벽에 닿게 함, 쥐는 자세, 벗을 때 손에 들려 내려가게 함</td></tr>
+<tr><td>캡슐 안에서 손이 검게 보임</td><td>캡슐에 지붕 충돌체를 넣어 실내를 그늘로 판정</td></tr>
+<tr><td>성냥·라이터가 자루 칸에 가림</td><td>숙소 구조에서만 손을 안쪽 위로 옮김. v0.11 본편은 그대로</td></tr>
+<tr><td>로딩 막대가 100%에서 99%로 되돌아감</td><td>100%로 끝나게 고침</td></tr>
+</table>
+<p class="note">불이 옮겨붙을 때 큰 멈춤은 없었습니다(불이 붙은 직후 30~50ms가 몇 번). 크게 번지는 불, 144Hz, 영어 모드는 시험하지 못했습니다. 소리는 재생되는지만 확인했고 들어 보지는 못했습니다.</p>
+</section>
+
+<section id="ask">
+<h2>직접 봐 주실 것</h2>
+<p>마지막에 한 번에 확인하신다고 해서 모아 두었습니다.</p>
+<div class="card">
+<h3>새 설정</h3>
+<ul>
+<li>원료 덩어리 색: 탁한 청록이 연한 민트로 보이지 않는지</li>
+<li>새 소리 전부: 시작 장면 5종, 원료 2종(아직 아무도 들어 보지 않음)</li>
+<li>손 피부 색과 긴 팔, 캡슐 안 손 밝기</li>
+<li>캡슐 안 밝기, 돔 문 경고 표지</li>
+<li>시작 장면 연출: 막이 부푸는 장면 대신 호흡기를 쓰는 장면으로 바꿈. 벽을 짚는 손은 그림자가 없어 '눌렀다'는 느낌이 약함</li>
+<li>프레스·적치대·착륙판·드론이 아직 사람 장비 모양인데, 외계 장비 모양으로 바꿀지</li>
+<li>하늘: 75%와 100% 태웠을 때 차이가 작음</li>
+</ul>
+</div>
+<div class="card">
+<h3>QA가 짚은 겉모습</h3>
+<ul>
+<li>잎 표본이 납작한 초록 잎 한 장이라 임시 모델처럼 보임</li>
+<li>먼 선체가 안개 속에서 떠 있는 비행선처럼 보임</li>
+<li>라이터·토치 설명의 "가스를 씁니다"가 소모품을 없앤 설정과 맞지 않음</li>
+<li>15분 안에 라이터 + 거점 강화 1번: 봇 기준 여유 약 2분이라 사람이 하면 넘길 수 있음(F9로 조절)</li>
+</ul>
+</div>
+</section>
+
+<footer>ASHWAY 숙소 구조 시험판 · 멀티(몸 A)는 아직 적용하지 않았습니다 · 이 페이지의 캡처는 개발 중 화면입니다.</footer>
+</div>
+</body>
+</html>
